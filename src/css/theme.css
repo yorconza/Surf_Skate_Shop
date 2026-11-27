@@ -1,0 +1,30 @@
+/* =========================================
+   VARIABLES DE DISEÑO (THEME)
+   ========================================= */
+:root {
+  /* Tipografías */
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Paleta de Colores (Basada en tu Login) */
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-bg-light: #f8f9fa; /* El gris de los inputs */
+  --color-text-muted: #6c757d;
+  --color-border: #dee2e6;
+
+  /* Espaciados y Bordes */
+  --border-radius: 2px;
+  --transition-speed: 0.3s;
+}
+
+/* Aplicar fuentes por defecto */
+body {
+  font-family: var(--font-body);
+  color: var(--color-black);
+  background-color: var(--color-white);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
