@@ -1,0 +1,257 @@
+/* =========================================
+   PANEL DE ADMINISTRACIÓN
+   ========================================= */
+
+.admin-page {
+  padding-top: 5.5rem;
+}
+
+/* Navbar de administración: mismo diseño que el público, con las secciones de admin */
+.admin-navbar .nav-link.active {
+  text-decoration: underline;
+  text-underline-offset: 0.45rem;
+}
+
+.admin-navbar #btn-admin-logout {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.admin-header {
+  background-color: var(--color-bg-light);
+  border-bottom: 1px solid var(--color-border);
+  padding: 3rem 0 2rem;
+}
+
+.admin-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-nav a {
+  padding: 1rem 0;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.admin-nav a:hover {
+  color: var(--color-black);
+}
+
+.admin-nav a.is-active {
+  color: var(--color-black);
+  border-bottom-color: var(--color-black);
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0;
+}
+
+.admin-toolbar .custom-input {
+  max-width: 320px;
+}
+
+.admin-count {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ---------- Tabla ---------- */
+.admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+}
+
+.admin-table th {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-white);
+}
+
+.admin-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-table tbody tr:hover {
+  background-color: #fafafa;
+}
+
+.admin-thumb {
+  display: block;
+  width: 48px;
+  height: 60px;
+  object-fit: cover;
+  background-color: var(--color-bg-light);
+}
+
+.admin-name {
+  font-weight: 600;
+}
+
+.admin-muted {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.admin-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.btn-icon {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  color: var(--color-black);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.btn-icon:hover {
+  border-color: var(--color-black);
+}
+
+.btn-icon--danger:hover {
+  border-color: #b02a37;
+  color: #b02a37;
+}
+
+.btn-icon.is-on {
+  border-color: #1e6b3a;
+  background-color: #eef7f0;
+  color: #1e6b3a;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-border);
+}
+
+.pill--ok {
+  background-color: #eef7f0;
+  border-color: #bfe0c8;
+  color: #1e6b3a;
+}
+
+.pill--off {
+  background-color: #f8f1f1;
+  border-color: #e8cfcf;
+  color: #8a3b3b;
+}
+
+.admin-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Modales y formularios ---------- */
+.admin-modal .modal-content {
+  border: 0;
+  border-radius: 0;
+}
+
+.admin-modal .modal-header,
+.admin-modal .modal-footer {
+  border-color: var(--color-border);
+}
+
+.admin-modal .modal-title {
+  font-weight: 500;
+}
+
+.admin-field label,
+.admin-field .form-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.form-error {
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 1rem;
+  background-color: #fdf2f2;
+  border: 1px solid #f0c9c9;
+  color: #a33;
+  font-size: 0.82rem;
+}
+
+.size-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.size-row input[type="text"] {
+  flex: 0 0 90px;
+}
+
+.size-row input[type="number"] {
+  flex: 0 0 100px;
+}
+
+@media (max-width: 575.98px) {
+  .admin-page {
+    padding-top: 4.75rem;
+  }
+
+  .admin-header {
+    padding: 2.25rem 0 1.5rem;
+  }
+
+  .admin-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-toolbar .custom-input {
+    max-width: none;
+  }
+}

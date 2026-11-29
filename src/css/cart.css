@@ -1,0 +1,265 @@
+    /* =========================================
+    PÁGINA DEL CARRITO (EFECTO GLASSMORPHISM)
+    ========================================= */
+
+    :root {
+    --font-heading: 'Syne', sans-serif;
+    }
+
+    .cart-page {
+    min-height: 100vh;
+    background-color: #121212; 
+    font-family: var(--font-body);
+    }
+
+    /* =========================================
+    FONDO CON BLUR
+    ========================================= */
+    .cart-glass-theme::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('https://images.unsplash.com/photo-1760755796171-5d8f45ef3e68?q=80&w=1590&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');
+    background-size: cover;
+    background-position: center;
+    filter: blur(12px) brightness(0.4);
+    transform: scale(1.05); 
+    z-index: -1;
+    }
+
+    /* =========================================
+    ESPACIADO DEL MAIN (Separación del Navbar)
+    ========================================= */
+    .custom-main-spacing {
+    padding-top: 10rem !important; /* Baja el título para que no choque con el navbar */
+    padding-bottom: 5rem;
+    }
+
+    @media (max-width: 768px) {
+    .custom-main-spacing {
+        padding-top: 7rem !important; /* Un poco menos en celular */
+    }
+    }
+
+    /* =========================================
+    EFECTO DE CRISTAL (GLASS PANEL)
+    ========================================= */
+    .glass-panel {
+    background: rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(16px); 
+    -webkit-backdrop-filter: blur(16px); 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    border-radius: 8px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3); 
+    }
+
+    /* =========================================
+    CORRECCIÓN DEL STICKY EN MÓVIL
+    ========================================= */
+    .summary-sticky {
+    margin-bottom: 2rem; /* Margen en móvil para que no quede pegado abajo */
+    }
+
+    /* Solo aplicar sticky en pantallas grandes */
+    @media (min-width: 992px) {
+    .summary-sticky {
+        position: sticky !important;
+        top: 100px !important;
+        margin-bottom: 0;
+    }
+    }
+
+    /* =========================================
+    TEXTOS Y COLORES
+    ========================================= */
+    .text-white-50 {
+    color: rgba(255, 255, 255, 0.6) !important;
+    }
+    .text-danger {
+    color: #ff6b6b !important; 
+    }
+
+    /* =========================================
+    INPUTS TIPO CRISTAL
+    ========================================= */
+    .glass-input {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    color: #fff !important;
+    border-radius: 4px;
+    }
+
+    .glass-input:focus {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    box-shadow: none;
+    }
+
+    .glass-input::placeholder {
+    color: rgba(255, 255, 255, 0.4) !important;
+    }
+
+    /* =========================================
+    DETALLES DE LOS ITEMS
+    ========================================= */
+    .cart-item-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-delete {
+    color: #ff6b6b;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+    }
+
+    .btn-delete:hover {
+    opacity: 1;
+    }
+
+    /* Control de Cantidad */
+    .qty-control {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.05);
+    }
+
+    .qty-control button.qty-btn {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    background-color: transparent;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    }
+
+    .qty-control button.qty-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .qty-control input {
+    width: 35px;
+    border: 0;
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    background-color: transparent;
+    color: #fff;
+    }
+
+    /* Ocultar las flechas del input number */
+    .qty-control input::-webkit-outer-spin-button,
+    .qty-control input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+    }
+
+    /* =========================================
+    NOTIFICACIÓN DE COMPRA EXITOSA
+    ========================================= */
+    .success-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    animation: success-fade 0.25s ease;
+    }
+
+    .success-overlay[hidden] {
+    display: none;
+    }
+
+    .success-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    animation: success-pop 0.3s ease;
+    }
+
+    .success-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    margin-bottom: 1.25rem;
+    border-radius: 50%;
+    background: #eef7f0;
+    color: #1e6b3a;
+    }
+
+    .success-title {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+    color: #000;
+    }
+
+    .success-text {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+    }
+
+    .success-order {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #000;
+    margin-bottom: 1.75rem;
+    }
+
+    .success-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    }
+
+    @keyframes success-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+    }
+
+    @keyframes success-pop {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* =========================================
+    AJUSTES MÓVILES
+    ========================================= */
+    @media (max-width: 575.98px) {
+    .cart-item {
+        flex-wrap: wrap;
+    }
+    
+    .cart-item-actions {
+        width: 100%;
+        flex-direction: row !important;
+        justify-content: space-between;
+        margin-top: 1rem;
+    }
+    }

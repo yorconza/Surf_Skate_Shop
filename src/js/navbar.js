@@ -73,4 +73,4 @@ export function renderNavbar() {
   }
 }
 
-renderNavbar();
+if (typeof document !== "undefined") renderNavbar();

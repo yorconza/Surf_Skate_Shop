@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finalizar Compra — Surf &amp; Skate Shop</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../src/css/theme.css" />
+    <link rel="stylesheet" href="../src/css/style.css" />
+    <link rel="stylesheet" href="../src/css/cart.css" />
+</head>
+<body class="cart-page cart-glass-theme">
+
+    <!-- NAVBAR -->
+    <nav id="main-navbar" class="navbar navbar-expand-lg fixed-top navbar-light scrolled">
+        <div class="container-fluid px-4">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+            <img src="../public/logo.svg" alt="Surf &amp; Skate Shop" class="logo-svg" width="45" height="45" />
+            <span class="font-playfair fw-bold fs-3 d-none d-sm-block">Surf &amp; Skate</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-3 ms-auto ms-lg-4 order-lg-3">
+            <a class="nav-link" href="./cart.html" aria-label="Ver carrito">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16">
+                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/>
+            </svg>
+            </a>
+            <a class="nav-link" href="./login.html" aria-label="Iniciar sesión">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-person" viewBox="0 0 16 16">
+                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+            </svg>
+            </a>
+            <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir navegación">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+
+        <div class="collapse navbar-collapse justify-content-end order-lg-2" id="navbarNav">
+            <ul class="navbar-nav align-items-center gap-4">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-uppercase small fw-semibold" href="./catalog.html" id="catalog-menu" role="button" data-bs-toggle="dropdown" aria-expanded="false">Catálogo</a>
+                <ul class="dropdown-menu rounded-0 border-0 shadow-sm" aria-labelledby="catalog-menu">
+                <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html">Todo</a></li>
+                <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?type=board">Tablas</a></li>
+                <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?sport=Surf">Surf</a></li>
+                <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?sport=Skate">Skate</a></li>
+                <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?sport=Ropa">Ropa</a></li>
+                <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?sport=Calzado">Calzado</a></li>
+                </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link text-uppercase small fw-semibold" href="./pages/about.html">about</a></li>
+            </ul>
+        </div>
+        </div>
+    </nav>
+
+
+<main class="container position-relative z-1 custom-main-spacing">
+    
+    <!-- TÍTULO  -->
+    <div class="text-center mb-5 text-white">
+        <h1 class="display-4 fw-bold mb-0">Finalizar Compra</h1>
+    </div>
+
+    <div class="row g-4">
+        <!-- COLUMNA IZQUIERDA: SECCIONES -->
+        <div class="col-lg-8">
+            
+            <!-- SECCIÓN 1: CARRITO -->
+            <section id="section-cart" class="glass-panel p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary pb-3">
+                <h2 class="h4 mb-0 text-white">Tu Carrito</h2>
+                <button type="button" id="btn-clear-cart" class="btn btn-link text-danger text-decoration-none small fw-semibold p-0">Vaciar carrito</button>
+            </div>
+
+            <div class="cart-items-container" id="cart-items">
+                <!-- Las líneas reales las dibuja cart.js; esto es el estado de ejemplo -->
+                <!-- Item 1 -->
+                <div class="cart-item d-flex align-items-center pb-3 mb-3 border-bottom border-secondary">
+                <img src="https://images.unsplash.com/photo-1547447134-cd3f5c716030?q=80&w=200&auto=format&fit=crop" alt="Producto" class="cart-item-img rounded-1">
+                <div class="cart-item-info flex-grow-1 ms-3">
+                    <h3 class="h6 mb-1 text-white">Tabla de Skate Pro</h3>
+                    <p class="text-white-50 small mb-1 font-inter">Talla: 8.0" | Color: Negro</p>
+                    <p class="fw-bold mb-0 font-inter text-white">$145.00</p>
+                </div>
+                <div class="cart-item-actions d-flex flex-column align-items-end gap-2">
+                    <button class="btn-delete border-0 bg-transparent p-0 mb-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/><path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11v1z"/></svg>
+                    </button>
+                    <div class="qty-control">
+                    <button type="button" class="qty-btn">-</button>
+                    <input type="number" value="1" min="1" readonly>
+                    <button type="button" class="qty-btn">+</button>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="cart-item d-flex align-items-center pb-3">
+                <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?q=80&w=200&auto=format&fit=crop" alt="Producto" class="cart-item-img rounded-1">
+                <div class="cart-item-info flex-grow-1 ms-3">
+                    <h3 class="h6 mb-1 text-white">Traje de Neopreno Surf</h3>
+                    <p class="text-white-50 small mb-1 font-inter">Talla: M | Color: Azul</p>
+                    <p class="fw-bold mb-0 font-inter text-white">$180.00</p>
+                </div>
+                <div class="cart-item-actions d-flex flex-column align-items-end gap-2">
+                    <button class="btn-delete border-0 bg-transparent p-0 mb-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/><path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11v1z"/></svg>
+                    </button>
+                    <div class="qty-control">
+                    <button type="button" class="qty-btn">-</button>
+                    <input type="number" value="2" min="1" readonly>
+                    <button type="button" class="qty-btn">+</button>
+                    </div>
+                </div>
+                </div>
+            </div>
+            </section>
+
+            <!-- SECCIÓN 2: ENVÍO -->
+            <section id="section-shipping" class="glass-panel p-4 mb-4">
+            <h2 class="h4 mb-4 text-white border-bottom border-secondary pb-3">Datos de Envío</h2>
+            
+            <div class="alert alert-dark bg-transparent border-secondary text-white-50 rounded-2 d-flex align-items-center justify-content-between mb-4 font-inter small py-2">
+                <span>¿Ya tienes cuenta? <a href="./login.html" class="text-white fw-bold text-decoration-underline">Inicia sesión</a> para autocompletar.</span>
+            </div>
+
+            <form>
+                <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label text-uppercase small fw-bold text-white-50" for="ship-name">Nombre</label>
+                    <input type="text" id="ship-name" class="form-control glass-input" placeholder="Tu nombre">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label text-uppercase small fw-bold text-white-50" for="ship-surname">Apellidos</label>
+                    <input type="text" id="ship-surname" class="form-control glass-input" placeholder="Tus apellidos">
+                </div>
+                <div class="col-12">
+                    <label class="form-label text-uppercase small fw-bold text-white-50" for="ship-email">Correo Electrónico</label>
+                    <input type="email" id="ship-email" class="form-control glass-input" placeholder="tu@email.com">
+                </div>
+                <div class="col-12">
+                    <label class="form-label text-uppercase small fw-bold text-white-50" for="ship-address">Dirección Completa</label>
+                    <input type="text" id="ship-address" class="form-control glass-input mb-2" placeholder="Calle, número, piso...">
+                    <input type="text" id="ship-city" class="form-control glass-input" placeholder="Ciudad, Código Postal, País">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label text-uppercase small fw-bold text-white-50" for="ship-phone">Teléfono</label>
+                    <input type="tel" id="ship-phone" class="form-control glass-input" placeholder="+1 234 567 890">
+                </div>
+                </div>
+            </form>
+            </section>
+
+            <!-- SECCIÓN 3: PAGO -->
+            <section id="section-payment" class="glass-panel p-4">
+            <h2 class="h4 mb-4 text-white border-bottom border-secondary pb-3">Método de Pago</h2>
+            
+            <form>
+                <div class="row g-3">
+                <div class="col-12">
+                    <label class="form-label text-uppercase small fw-bold text-white-50" for="card-number">Número de Tarjeta</label>
+                    <div class="input-group">
+                    <span class="input-group-text glass-input border-end-0"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v1h14V4a1 1 0 0 0-1-1zm13 3H1v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z"/></svg></span>
+                    <input type="text" id="card-number" class="form-control glass-input border-start-0" placeholder="0000 0000 0000 0000">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label text-uppercase small fw-bold text-white-50" for="card-exp">Fecha de Expiración</label>
+                    <input type="text" id="card-exp" class="form-control glass-input" placeholder="MM/YY">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label text-uppercase small fw-bold text-white-50" for="card-cvc">CVC</label>
+                    <input type="text" id="card-cvc" class="form-control glass-input" placeholder="123">
+                </div>
+                <div class="col-12">
+                    <label class="form-label text-uppercase small fw-bold text-white-50" for="card-name">Nombre en la Tarjeta</label>
+                    <input type="text" id="card-name" class="form-control glass-input" placeholder="Como aparece en la tarjeta">
+                </div>
+                </div>
+            </form>
+            </section>
+
+        </div>
+
+        <!-- COLUMNA DERECHA: RESUMEN  -->
+        <div class="col-lg-4">
+            <div class="glass-panel p-4 sticky-lg-top mt-4 mt-lg-0 summary-sticky">
+            <h2 class="h4 mb-4 text-white border-bottom border-secondary pb-3">Resumen</h2>
+
+            <div class="d-flex justify-content-between mb-2 font-inter small text-white-50">
+                <span id="summary-count">Subtotal (0 artículos)</span>
+                <span class="text-white fw-semibold" id="summary-subtotal">$0</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2 font-inter small text-white-50">
+                <span>Envío Estándar</span>
+                <span class="text-white fw-semibold" id="summary-shipping">$0</span>
+            </div>
+
+            <div class="d-flex justify-content-between mb-4 mt-3 pt-3 border-top border-secondary">
+                <span class="h5 mb-0 fw-bold text-white">Total</span>
+                <span class="h5 mb-0 fw-bold text-white" id="summary-total">$0</span>
+            </div>
+
+            <!-- Botón Final -->
+            <button type="button" id="btn-pay" class="btn btn-light w-100 py-3 d-flex justify-content-center align-items-center gap-2 rounded-2 text-dark fw-bold text-uppercase" style="letter-spacing: 1px;">
+                Pagar Ahora
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"/></svg>
+            </button>
+            
+            <p class="text-center text-white-50 small mt-3 mb-0 font-inter">Pago 100% seguro encriptado.</p>
+            </div>
+        </div>
+        </div>
+</main>
+
+    <!-- NOTIFICACIÓN DE COMPRA EXITOSA: aparece centrada con el fondo difuminado -->
+    <div class="success-overlay" id="success-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="success-title">
+        <div class="success-card">
+            <div class="success-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"/>
+                </svg>
+            </div>
+            <h2 class="success-title" id="success-title">¡Compra exitosa!</h2>
+            <p class="success-text" id="success-text">Gracias por tu compra. Tu pedido quedó registrado.</p>
+            <p class="success-order" id="success-order"></p>
+            <div class="success-actions">
+                <a class="btn btn-dark w-100 rounded-2 py-2 fw-bold text-uppercase" id="success-receipt" href="./receipt.html">Ver recibo</a>
+                <a class="btn btn-outline-dark w-100 rounded-2 py-2 fw-bold text-uppercase" href="./catalog.html">Seguir comprando</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../src/js/cart.js"></script>
+</body>
+</html>

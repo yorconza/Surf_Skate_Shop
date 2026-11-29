@@ -1,0 +1,276 @@
+/* =========================================
+   NAVBAR
+   ========================================= */
+#main-navbar {
+  transition: all var(--transition-speed) ease-in-out;
+  background-color: transparent;
+  padding: 1.5rem 0;
+  z-index: 1050;
+}
+
+#main-navbar.scrolled {
+  background-color: var(--color-white);
+  padding: 0.8rem 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+#main-navbar.scrolled .navbar-brand,
+#main-navbar.scrolled .nav-link {
+  color: var(--color-black) !important;
+}
+
+#main-navbar.scrolled .nav-link:hover {
+  color: var(--color-text-muted) !important;
+}
+
+.navbar-toggler {
+  border: none;
+  padding: 0.25rem;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.nav-link svg {
+  transition: transform 0.2s ease;
+}
+.nav-link:hover svg {
+  transform: scale(1.1);
+}
+
+.logo-svg {
+  height: 45px;
+  width: auto;
+  fill: currentColor; 
+}
+
+@media (max-width: 768px) {
+  .logo-svg {
+    height: 35px;
+  }
+}
+
+/* =========================================
+   CARRUSEL HERO
+   ========================================= */
+#hero-carousel {
+  position: relative;
+  width: 100%;
+}
+
+#hero-carousel .carousel-item {
+  position: relative;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(100%) contrast(1.1);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 100%);
+}
+
+.carousel-caption {
+  bottom: 15%;
+  left: 8%;
+  right: auto;
+  text-align: left;
+  z-index: 10;
+}
+
+/* =========================================
+   INDICADORES  (SVG)
+   ========================================= */
+.carousel-indicators.custom-indicators {
+  right: 5%;
+  left: auto;
+  bottom: 5%;
+  margin: 0;
+  justify-content: flex-end;
+  z-index: 20;
+}
+
+.carousel-indicators.custom-indicators [data-bs-target] {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background-color: transparent !important;
+  opacity: 1;
+  margin: 0 3px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.progress-ring {
+  transform: rotate(-90deg) scale(0.75);
+  pointer-events: none;
+}
+
+.progress-ring__circle-bg {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.progress-ring__circle {
+  color: #fff;
+  stroke-dasharray: 69.11; 
+  stroke-dashoffset: 69.11;
+  stroke-linecap: round;
+}
+
+.carousel-indicators.custom-indicators button.active .progress-ring__circle {
+  animation: ring-progress 5s linear forwards;
+}
+
+@keyframes ring-progress {
+  0%   { stroke-dashoffset: 69.11; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* =========================================
+   NUEVA SECCIÓN: MINI ABOUT
+   ========================================= */
+/* =========================================
+   NUEVA SECCIÓN: MINI ABOUT
+   ========================================= */
+
+#about-section {
+  /* Usamos py-5 en el HTML, así que no necesitamos márgenes locos aquí */
+  background-color: var(--color-white);
+}
+
+.about-image-panel {
+  /* Reemplaza esta URL por tu propia imagen */
+  background-image: url('https://images.unsplash.com/photo-1609870025624-98b62826e80a?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');
+  background-size: cover;
+  background-position: center;
+  
+  /* Le damos una altura fija y elegante */
+  height: 600px; 
+  
+  /* Un borde redondeado muy sutil para que no se vea como un bloque duro */
+  border-radius: 4px; 
+  
+  /* Una sombra suave para que resalte del fondo blanco */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* Ajuste para móviles */
+@media (max-width: 768px) {
+  .about-image-panel {
+    height: 300px; /* Más pequeña en celular */
+  }
+}
+
+/* =========================================
+   NUEVA SECCIÓN: CATEGORÍAS (Estilo Vans)
+   ========================================= */
+#categories-section {
+  background-color: #000;
+}
+
+.category-card {
+  display: block;
+  position: relative;
+  height: 60vh; /* Altura de las fotos */
+  overflow: hidden;
+}
+
+.category-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+  filter: grayscale(20%); /* Un toque sutil para que se vea más crudo */
+}
+
+.category-card:hover .category-img {
+  transform: scale(1.05); /* Efecto zoom al pasar el mouse */
+  filter: grayscale(0%);
+}
+
+/* Degradado oscuro en la parte inferior para que se lea el texto blanco */
+.category-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.category-title {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: #fff;
+  font-size: 1.2rem;
+  z-index: 2;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   INPUTS Y CATÁLOGO
+   ========================================= */
+.custom-input {
+  background-color: var(--color-bg-light);
+  border: 1px solid transparent;
+  padding: 0.8rem 1rem;
+  border-radius: var(--border-radius);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  box-shadow: none !important;
+}
+
+.custom-input:focus {
+  background-color: var(--color-white);
+  border-color: var(--color-black);
+  outline: none;
+}
+
+.product-card {
+  border: none;
+  border-radius: 0;
+  transition: transform 0.2s;
+}
+
+.product-card .card-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  margin-top: 1rem;
+}
+
+/* =========================================
+   BOTONES PERSONALIZADOS
+   ========================================= */
+.custom-btn {
+  background-color: #000;
+  color: #fff;
+  border-radius: 2px;
+  border: 1px solid #000;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.custom-btn:hover {
+  background-color: #222;
+  color: #fff;
+}

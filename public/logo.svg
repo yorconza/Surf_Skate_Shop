@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    
+    <clipPath id="surf-clip">
+      <path d="M 190 60 C 235 125, 255 260, 232 455 C 225 495, 208 525, 190 535 C 172 525, 155 495, 148 455 C 125 260, 145 125, 190 60 Z" />
+    </clipPath>
+    
+    <clipPath id="skate-clip">
+      <path d="M 380 85 C 402 85, 420 110, 427 150 C 436 210, 436 350, 425 425 C 420 465, 412 500, 405 512 C 392 517, 368 517, 355 512 C 348 500, 340 465, 335 425 C 324 350, 324 210, 333 150 C 340 110, 358 85, 380 85 Z" />
+    </clipPath>
+  </defs>
+
+  
+  <g id="surfboard">
+    
+    
+    <path d="M 157 422 C 142 432, 138 448, 144 456 C 149 452, 154 446, 159 440 Z" fill="#13334c" />
+    
+    <path d="M 223 422 C 238 432, 242 448, 236 456 C 231 452, 226 446, 221 440 Z" fill="#13334c" />
+
+    
+    <path d="M 190 50 C 242 120, 264 260, 239 460 C 232 503, 212 535, 190 545 C 168 535, 148 503, 141 460 C 116 260, 138 120, 190 50 Z" fill="none" stroke="#13334c" stroke-width="4.5" stroke-linejoin="round" />
+
+    
+    <path d="M 190 60 C 235 125, 255 260, 232 455 C 225 495, 208 525, 190 535 C 172 525, 155 495, 148 455 C 125 260, 145 125, 190 60 Z" fill="#13334c" />
+
+    
+    <g clip-path="url(#surf-clip)">
+      
+      <circle cx="190" cy="195" r="32" fill="#ffffff" />
+      <path d="M 130 195 L 250 195" stroke="#13334c" stroke-width="5" />
+      <path d="M 130 207 L 250 207" stroke="#ffffff" stroke-width="4" />
+
+      
+      <path d="M 120 265 L 260 220 L 260 242 L 120 287 Z" fill="#ffffff" />
+      <path d="M 120 298 L 260 253 L 260 264 L 120 309 Z" fill="#ffffff" />
+      
+      
+      <path d="M 130 355 Q 175 320, 205 345 T 255 330 L 255 375 Q 205 390, 175 365 T 130 385 Z" fill="#ffffff" />
+      <path d="M 135 395 Q 185 375, 245 395" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" />
+
+      
+      <line x1="190" y1="60" x2="190" y2="535" stroke="#ffffff" stroke-width="2.5" opacity="0.85" />
+    </g>
+
+    
+    <path d="M 190 458 C 194 466, 195 498, 190 512 C 185 498, 186 466, 190 458 Z" fill="#ffffff" stroke="#13334c" stroke-width="2.5" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="surfskate">
+    
+    <path d="M 380 76 C 407 76, 428 105, 436 148 C 446 210, 446 352, 434 428 C 428 471, 419 508, 411 521 C 395 527, 365 527, 349 521 C 341 508, 332 471, 326 428 C 314 352, 314 210, 324 148 C 332 105, 353 76, 380 76 Z" fill="none" stroke="#13334c" stroke-width="4.5" stroke-linejoin="round" />
+
+    
+    <path d="M 380 85 C 402 85, 420 110, 427 150 C 436 210, 436 350, 425 425 C 420 465, 412 500, 405 512 C 392 517, 368 517, 355 512 C 348 500, 340 465, 335 425 C 324 350, 324 210, 333 150 C 340 110, 358 85, 380 85 Z" fill="#13334c" />
+
+    
+    <g clip-path="url(#skate-clip)">
+      
+      <path d="M 315 215 L 445 155 L 445 173 L 315 233 Z" fill="#ffffff" />
+      <path d="M 315 245 L 445 185 L 445 195 L 315 255 Z" fill="#ffffff" />
+      
+      
+      <path d="M 320 340 Q 375 300, 440 275" fill="none" stroke="#ffffff" stroke-width="5" />
+      <path d="M 320 362 Q 380 322, 440 298" fill="none" stroke="#ffffff" stroke-width="3" />
+      
+      
+      <line x1="380" y1="85" x2="380" y2="515" stroke="#ffffff" stroke-width="2" opacity="0.6" />
+    </g>
+
+    
+    <g id="front-truck">
+      
+      <rect x="308" y="136" width="20" height="32" rx="5" fill="#13334c" stroke="#ffffff" stroke-width="2" />
+      <rect x="432" y="136" width="20" height="32" rx="5" fill="#13334c" stroke="#ffffff" stroke-width="2" />
+      
+      <rect x="328" y="148" width="104" height="8" rx="2" fill="#ffffff" stroke="#13334c" stroke-width="2.5" />
+      
+      <rect x="364" y="135" width="32" height="24" rx="4" fill="#ffffff" stroke="#13334c" stroke-width="2.5" />
+      <circle cx="380" cy="153" r="6" fill="#13334c" />
+      <circle cx="380" cy="153" r="2.5" fill="#ffffff" />
+      
+      <circle cx="370" cy="140" r="1.5" fill="#13334c" />
+      <circle cx="390" cy="140" r="1.5" fill="#13334c" />
+    </g>
+
+    
+    <g id="rear-truck">
+      
+      <rect x="308" y="432" width="20" height="32" rx="5" fill="#13334c" stroke="#ffffff" stroke-width="2" />
+      <rect x="432" y="432" width="20" height="32" rx="5" fill="#13334c" stroke="#ffffff" stroke-width="2" />
+      
+      <rect x="328" y="444" width="104" height="8" rx="2" fill="#ffffff" stroke="#13334c" stroke-width="2.5" />
+      
+      <rect x="364" y="441" width="32" height="24" rx="4" fill="#ffffff" stroke="#13334c" stroke-width="2.5" />
+      <circle cx="380" cy="447" r="6" fill="#13334c" />
+      <circle cx="380" cy="447" r="2.5" fill="#ffffff" />
+      
+      <circle cx="370" cy="460" r="1.5" fill="#13334c" />
+      <circle cx="390" cy="460" r="1.5" fill="#13334c" />
+    </g>
+  </g>
+</svg>
