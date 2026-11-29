@@ -96,6 +96,7 @@ export async function saveUser(data, id = null) {
     role: data.role,
     phone: String(data.phone ?? "").trim(),
     address: String(data.address ?? "").trim(),
+    city: String(data.city ?? "").trim(),
     active: data.active !== false,
   };
 

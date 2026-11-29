@@ -344,6 +344,7 @@ export const brands = [
  * @property {"cliente"|"admin"} role
  * @property {string} phone
  * @property {string} address
+ * @property {string} [city]
  * @property {boolean} active
  */
 

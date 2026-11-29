@@ -2,11 +2,11 @@
    FUENTES
    ========================================= */
 .font-inter {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body, 'Inter', sans-serif);
 }
 
 .font-playfair {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-heading, 'Playfair Display', serif);
 }
 
 /* =========================================
@@ -26,7 +26,7 @@ body {
   border: 1px solid transparent;
   padding: 0.8rem 1rem;
   border-radius: 4px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body, 'Inter', sans-serif);
   font-size: 0.95rem;
   box-shadow: none !important;
 }
@@ -43,7 +43,7 @@ body {
   color: #fff;
   border-radius: 2px;
   border: 1px solid #000;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body, 'Inter', sans-serif);
   font-weight: 500;
   transition: all 0.2s;
 }
@@ -59,7 +59,7 @@ body {
   border: 1px solid #dee2e6;
   border-radius: 2px;
   color: #333;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body, 'Inter', sans-serif);
   font-weight: 500;
   transition: all 0.2s;
 }

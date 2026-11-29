@@ -9,6 +9,16 @@ import { getCart, updateQuantity, removeFromCart, clearCart } from "../services/
 import { createOrder } from "../services/orderService.js";
 import { getCurrentUser } from "./navbar.js";
 import { escapeHtml, formatPrice, showToast } from "./productCard.js";
+import {
+  formatCardNumber,
+  formatCvc,
+  formatExpiry,
+  formatPhoneCR,
+  isValidCardNumber,
+  isValidCvc,
+  isValidExpiry,
+  isValidPhoneCR,
+} from "./formatters.js";
 
 const SHIPPING = 15;
 
@@ -23,13 +33,26 @@ const els = {
   shipping: document.getElementById("summary-shipping"),
   total: document.getElementById("summary-total"),
   name: document.getElementById("ship-name"),
-  surname: document.getElementById("ship-surname"),
   email: document.getElementById("ship-email"),
   phone: document.getElementById("ship-phone"),
   address: document.getElementById("ship-address"),
   city: document.getElementById("ship-city"),
   cardNumber: document.getElementById("card-number"),
+  cardExp: document.getElementById("card-exp"),
+  cardCvc: document.getElementById("card-cvc"),
 };
+
+function bindMask(input, formatter) {
+  if (!input) return;
+  input.addEventListener("input", () => {
+    input.value = formatter(input.value);
+  });
+}
+
+bindMask(els.phone, formatPhoneCR);
+bindMask(els.cardNumber, formatCardNumber);
+bindMask(els.cardExp, formatExpiry);
+bindMask(els.cardCvc, formatCvc);
 
 const emptyStateHTML = `
   <div class="text-center py-4">
@@ -123,12 +146,11 @@ function fillFromSession() {
   const user = getCurrentUser();
   if (!user) return;
 
-  const [name, ...rest] = String(user.name ?? "").split(" ");
-  els.name.value ||= name ?? "";
-  els.surname.value ||= rest.join(" ");
+  els.name.value ||= user.name ?? "";
   els.email.value ||= user.email ?? "";
-  els.phone.value ||= user.phone ?? "";
+  els.phone.value ||= formatPhoneCR(user.phone ?? "");
   els.address.value ||= user.address ?? "";
+  els.city.value ||= user.city ?? "";
 }
 
 function markInvalid(fields) {
@@ -152,6 +174,40 @@ function validateShipping() {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(els.email.value.trim())) {
     markInvalid([els.email]);
     return { ok: false, error: "Revisa el correo electrónico." };
+  }
+
+  if (!isValidPhoneCR(els.phone.value)) {
+    markInvalid([els.phone]);
+    return { ok: false, error: "El teléfono debe tener 8 dígitos (formato CR: 8888-8888)." };
+  }
+
+  return { ok: true };
+}
+
+/** @returns {{ ok: boolean, error?: string }} */
+function validatePayment() {
+  const missing = [els.cardNumber, els.cardExp, els.cardCvc].filter(
+    (field) => !field || !field.value.trim()
+  );
+
+  if (missing.length) {
+    markInvalid(missing);
+    return { ok: false, error: "Completa los datos de pago marcados." };
+  }
+
+  if (!isValidCardNumber(els.cardNumber.value)) {
+    markInvalid([els.cardNumber]);
+    return { ok: false, error: "El número de tarjeta debe tener 16 dígitos." };
+  }
+
+  if (!isValidExpiry(els.cardExp.value)) {
+    markInvalid([els.cardExp]);
+    return { ok: false, error: "La fecha de expiración no es válida o ya venció." };
+  }
+
+  if (!isValidCvc(els.cardCvc.value)) {
+    markInvalid([els.cardCvc]);
+    return { ok: false, error: "El CVC debe tener 3 o 4 dígitos." };
   }
 
   return { ok: true };
@@ -190,6 +246,9 @@ payButton.addEventListener("click", async () => {
   const check = validateShipping();
   if (!check.ok) return showToast(check.error, "danger");
 
+  const paymentCheck = validatePayment();
+  if (!paymentCheck.ok) return showToast(paymentCheck.error, "danger");
+
   payButton.disabled = true;
   payButton.textContent = "Procesando…";
 
@@ -200,7 +259,7 @@ payButton.addEventListener("click", async () => {
     const order = await createOrder({
       userId: user?.id ?? null,
       customer: {
-        name: `${els.name.value.trim()} ${els.surname.value.trim()}`.trim(),
+        name: els.name.value.trim(),
         email: els.email.value.trim(),
         phone: els.phone.value.trim(),
         address: [els.address.value.trim(), els.city?.value.trim()].filter(Boolean).join(", "),

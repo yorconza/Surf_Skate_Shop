@@ -21,7 +21,7 @@
         <div class="container-fluid px-4">
         <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
             <img src="../public/logo.svg" alt="Surf &amp; Skate Shop" class="logo-svg" width="45" height="45" />
-            <span class="font-playfair fw-bold fs-3 d-none d-sm-block">Surf &amp; Skate</span>
+            <span class="fw-bold fs-3 d-none d-sm-block">Surf &amp; Skate</span>
         </a>
 
         <div class="d-flex align-items-center gap-3 ms-auto ms-lg-4 order-lg-3">
@@ -132,26 +132,22 @@
 
             <form>
                 <div class="row g-3">
-                <div class="col-md-6">
-                    <label class="form-label text-uppercase small fw-bold text-white-50" for="ship-name">Nombre</label>
-                    <input type="text" id="ship-name" class="form-control glass-input" placeholder="Tu nombre">
-                </div>
-                <div class="col-md-6">
-                    <label class="form-label text-uppercase small fw-bold text-white-50" for="ship-surname">Apellidos</label>
-                    <input type="text" id="ship-surname" class="form-control glass-input" placeholder="Tus apellidos">
+                <div class="col-12">
+                    <label class="form-label text-uppercase small fw-bold text-white-50" for="ship-name">Nombre Completo</label>
+                    <input type="text" id="ship-name" class="form-control glass-input" placeholder="Tu nombre completo" autocomplete="name">
                 </div>
                 <div class="col-12">
                     <label class="form-label text-uppercase small fw-bold text-white-50" for="ship-email">Correo Electrónico</label>
-                    <input type="email" id="ship-email" class="form-control glass-input" placeholder="tu@email.com">
+                    <input type="email" id="ship-email" class="form-control glass-input" placeholder="tu@email.com" autocomplete="email">
                 </div>
                 <div class="col-12">
                     <label class="form-label text-uppercase small fw-bold text-white-50" for="ship-address">Dirección Completa</label>
-                    <input type="text" id="ship-address" class="form-control glass-input mb-2" placeholder="Calle, número, piso...">
-                    <input type="text" id="ship-city" class="form-control glass-input" placeholder="Ciudad, Código Postal, País">
+                    <input type="text" id="ship-address" class="form-control glass-input mb-2" placeholder="Calle, número, piso..." autocomplete="street-address">
+                    <input type="text" id="ship-city" class="form-control glass-input" placeholder="Ciudad, Código Postal, País" autocomplete="address-level2">
                 </div>
                 <div class="col-md-6">
                     <label class="form-label text-uppercase small fw-bold text-white-50" for="ship-phone">Teléfono</label>
-                    <input type="tel" id="ship-phone" class="form-control glass-input" placeholder="+1 234 567 890">
+                    <input type="tel" id="ship-phone" class="form-control glass-input" placeholder="8888-8888" inputmode="numeric" autocomplete="tel-national">
                 </div>
                 </div>
             </form>
@@ -167,20 +163,20 @@
                     <label class="form-label text-uppercase small fw-bold text-white-50" for="card-number">Número de Tarjeta</label>
                     <div class="input-group">
                     <span class="input-group-text glass-input border-end-0"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v1h14V4a1 1 0 0 0-1-1zm13 3H1v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1z"/></svg></span>
-                    <input type="text" id="card-number" class="form-control glass-input border-start-0" placeholder="0000 0000 0000 0000">
+                    <input type="text" id="card-number" class="form-control glass-input border-start-0" placeholder="0000 0000 0000 0000" inputmode="numeric" maxlength="19" autocomplete="cc-number">
                     </div>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label text-uppercase small fw-bold text-white-50" for="card-exp">Fecha de Expiración</label>
-                    <input type="text" id="card-exp" class="form-control glass-input" placeholder="MM/YY">
+                    <input type="text" id="card-exp" class="form-control glass-input" placeholder="MM/YY" inputmode="numeric" maxlength="5" autocomplete="cc-exp">
                 </div>
                 <div class="col-md-6">
                     <label class="form-label text-uppercase small fw-bold text-white-50" for="card-cvc">CVC</label>
-                    <input type="text" id="card-cvc" class="form-control glass-input" placeholder="123">
+                    <input type="text" id="card-cvc" class="form-control glass-input" placeholder="123" inputmode="numeric" maxlength="4" autocomplete="cc-csc">
                 </div>
                 <div class="col-12">
                     <label class="form-label text-uppercase small fw-bold text-white-50" for="card-name">Nombre en la Tarjeta</label>
-                    <input type="text" id="card-name" class="form-control glass-input" placeholder="Como aparece en la tarjeta">
+                    <input type="text" id="card-name" class="form-control glass-input" placeholder="Como aparece en la tarjeta" autocomplete="cc-name">
                 </div>
                 </div>
             </form>

@@ -11,7 +11,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../src/css/theme.css" />
   <link rel="stylesheet" href="../src/css/style.css" />
@@ -22,10 +22,9 @@
   <!-- NAVBAR -->
   <nav id="main-navbar" class="navbar navbar-expand-lg fixed-top navbar-light scrolled">
     <div class="container-fluid px-4">
-
       <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
         <img src="../public/logo.svg" alt="Surf &amp; Skate Shop" class="logo-svg" width="45" height="45" />
-        <span class="font-playfair fw-bold fs-3 d-none d-sm-block">Surf &amp; Skate</span>
+        <span class="fw-bold fs-3 d-none d-sm-block">Surf &amp; Skate</span>
       </a>
 
       <div class="d-flex align-items-center gap-3 ms-auto ms-lg-4 order-lg-3">
@@ -45,21 +44,22 @@
       </div>
 
       <div class="collapse navbar-collapse justify-content-end order-lg-2" id="navbarNav">
-        <ul class="navbar-nav align-items-lg-center gap-4">
+        <ul class="navbar-nav align-items-center gap-4">
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle text-uppercase small fw-semibold" href="./catalog.html" id="catalog-menu" role="button" data-bs-toggle="dropdown" aria-expanded="false">Catálogo</a>
             <ul class="dropdown-menu rounded-0 border-0 shadow-sm" aria-labelledby="catalog-menu">
-              <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html">Completo</a></li>
-              <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?sport=Skate">Skates</a></li>
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html">Todo</a></li>
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?category=Tablas">Tablas</a></li>
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?category=Ropa">Ropa</a></li>
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?category=Calzado">Calzado</a></li>
+              <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?sport=Surf">Surf</a></li>
-              <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?sport=Ropa,Calzado">Ropa y Calzado</a></li>
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?sport=Skate">Skate</a></li>
             </ul>
           </li>
-          <li class="nav-item"><a class="nav-link text-uppercase small fw-semibold" href="./catalog.html?sport=Surf">Surf</a></li>
-          <li class="nav-item"><a class="nav-link text-uppercase small fw-semibold" href="./catalog.html?sport=Skate">Skate</a></li>
+          <li class="nav-item"><a class="nav-link text-uppercase small fw-semibold" href="./about.html">about</a></li>
         </ul>
       </div>
-
     </div>
   </nav>
 
@@ -125,7 +125,7 @@
 
       <section id="related-section" class="mt-5 pt-4">
         <div class="catalog-toolbar mb-4">
-          <h2 class="font-playfair h4 mb-0">También te puede interesar</h2>
+          <h2 class="font-display h3 mb-0">También te puede interesar</h2>
         </div>
         <div id="related-grid" class="row g-4"></div>
       </section>
@@ -133,7 +133,7 @@
 
     <!-- NO ENCONTRADO -->
     <div id="product-not-found" class="catalog-empty" hidden>
-      <h2 class="font-playfair">Producto no encontrado</h2>
+      <h2 class="font-display">Producto no encontrado</h2>
       <p class="text-muted font-inter">El enlace puede estar incompleto o el producto ya no está disponible.</p>
       <a href="./catalog.html" class="btn custom-btn px-4 py-2">Ver todo el catálogo</a>
     </div>
