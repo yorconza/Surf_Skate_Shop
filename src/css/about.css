@@ -1,14 +1,6 @@
     /* =========================================
     PÁGINA ABOUT / NOSOTROS
     ========================================= */
-    /* ---------- TIPOGRAFÍA DE TÍTULOS ---------- */
-    .font-display {
-    font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    line-height: 1.02;
-    }
-    
 
     /* Espacio para el navbar fijo */
     .about-page {

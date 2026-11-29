@@ -102,6 +102,10 @@
     color: rgba(255, 255, 255, 0.4) !important;
     }
 
+    .glass-input.is-invalid {
+    border-color: #ff6b6b !important;
+    }
+
     /* =========================================
     DETALLES DE LOS ITEMS
     ========================================= */

@@ -40,7 +40,8 @@ function buildFields() {
       options: ROLES.map((item) => ({ value: item, label: item === "admin" ? "Administrador" : "Cliente" })),
     },
     { name: "phone", label: "Teléfono", type: "text", placeholder: "8888-0000" },
-    { name: "address", label: "Dirección", type: "text", placeholder: "Puntarenas, Costa Rica" },
+    { name: "address", label: "Dirección", type: "text", placeholder: "Calle, número, piso..." },
+    { name: "city", label: "Ciudad", type: "text", placeholder: "Puntarenas, Costa Rica" },
     { name: "active", label: "Cuenta activa", type: "checkbox", default: true },
   ]);
 }

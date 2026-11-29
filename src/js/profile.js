@@ -5,6 +5,7 @@
 import { getUserById, saveUser } from "../services/usersService.js";
 import { getCurrentUser, setCurrentUser } from "./navbar.js";
 import { showToast } from "./productCard.js";
+import { formatPhoneCR, isValidPhoneCR } from "./formatters.js";
 
 const DEMO_USER_ID = "user-002";
 
@@ -19,9 +20,15 @@ const els = {
   emailInput: document.getElementById("profile-email-input"),
   phone: document.getElementById("profile-phone"),
   address: document.getElementById("profile-address"),
+  city: document.getElementById("profile-city"),
   photo: document.getElementById("profile-photo"),
   error: document.getElementById("profile-error"),
 };
+
+els.phone.addEventListener("input", () => {
+  els.phone.value = formatPhoneCR(els.phone.value);
+  els.phone.classList.remove("is-invalid");
+});
 
 /** @type {any|null} */
 let user = null;
@@ -53,8 +60,10 @@ function paint() {
 
   els.name.value = user.name ?? "";
   els.emailInput.value = user.email ?? "";
-  els.phone.value = user.phone ?? "";
+  els.phone.value = formatPhoneCR(user.phone ?? "");
+  els.phone.classList.remove("is-invalid");
   els.address.value = user.address ?? "";
+  els.city.value = user.city ?? "";
 }
 
 async function init() {
@@ -80,14 +89,22 @@ els.form.addEventListener("submit", async (event) => {
 
   if (!user) return;
 
+  const phone = els.phone.value.trim();
+  if (phone && !isValidPhoneCR(phone)) {
+    els.phone.classList.add("is-invalid");
+    showError("El teléfono debe tener 8 dígitos (formato CR: 8888-8888).");
+    return;
+  }
+
   try {
     const updated = await saveUser(
       {
         ...user,
-        name: els.name.value,
-        email: els.emailInput.value,
-        phone: els.phone.value,
-        address: els.address.value,
+        name: els.name.value.trim(),
+        email: els.emailInput.value.trim(),
+        phone,
+        address: els.address.value.trim(),
+        city: els.city.value.trim(),
       },
       user.id
     );

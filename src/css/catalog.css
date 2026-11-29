@@ -1,5 +1,5 @@
 /* =========================================
-   PÁGINA DE CATÁLOGO Y TARJETAS DE PRODUCTO
+    PÁGINA DE CATÁLOGO Y TARJETAS DE PRODUCTO
    ========================================= */
 
 .catalog-page {
@@ -9,16 +9,14 @@
 
 /* Título dinámico dentro de la barra sticky */
 .catalog-bar-title {
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   line-height: 1;
   margin: 0 0 0.75rem;
 }
-
-
 
 /* ---------- Barra Sticky de Filtros  ---------- */
 .sticky-filter-bar {
@@ -50,7 +48,6 @@
   margin: 0;
   font-size: 0.85rem;
   color: var(--color-text-muted);
-  font-family: var(--font-body);
 }
 
 /* Ajuste para móviles */
@@ -92,7 +89,6 @@
   left: 0.75rem;
   background-color: var(--color-black);
   color: var(--color-white);
-  font-family: var(--font-body);
   font-size: 0.65rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -107,7 +103,6 @@
 
 .product-meta {
   margin: 0 0 0.25rem;
-  font-family: var(--font-body);
   font-size: 0.66rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -133,14 +128,12 @@
 
 .product-price {
   margin: 0 0 0.35rem;
-  font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.95rem;
 }
 
 .product-stock {
   margin: 0;
-  font-family: var(--font-body);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -199,8 +192,6 @@
   .catalog-page {
     padding-top: 4.75rem;
   }
-
-  
 
   .product-name {
     font-size: 0.95rem;
@@ -423,7 +414,6 @@
 
 .product-size-hint {
   margin: 0.6rem 0 0;
-  font-family: var(--font-body);
   font-size: 0.75rem;
   color: var(--color-text-muted);
 }

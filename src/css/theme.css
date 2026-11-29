@@ -5,11 +5,12 @@
   /* Tipografías */
   --font-heading: 'Playfair Display', serif;
   --font-body: 'Inter', sans-serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
 
-  /* Paleta de Colores (Basada en tu Login) */
+  /* Paleta de Colores  */
   --color-black: #000000;
   --color-white: #ffffff;
-  --color-bg-light: #f8f9fa; /* El gris de los inputs */
+  --color-bg-light: #f8f9fa; 
   --color-text-muted: #6c757d;
   --color-border: #dee2e6;
 
@@ -27,4 +28,21 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
+}
+
+/* Títulos con tipografía display  */
+.font-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.02;
+}
+
+/* Utilidades tipográficas reutilizables en todo el sitio */
+.font-playfair {
+  font-family: var(--font-heading);
+}
+
+.font-inter {
+  font-family: var(--font-body);
 }
