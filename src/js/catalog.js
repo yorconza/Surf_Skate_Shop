@@ -1,117 +1,167 @@
-import { initialProducts } from "../data/mockData.js";
+// src/js/catalog.js
 
-const PRODUCTS_KEY = "surfskate_products";
-const CART_KEY = "surfskate_cart";
+import { getAllProducts } from "../services/productsService.js";
+import { mountProductCards } from "./productCard.js";
 
-function loadProducts() {
-  const saved = localStorage.getItem(PRODUCTS_KEY);
-  if (saved) {
-    try {
-      return JSON.parse(saved);
-    } catch {
-      return initialProducts;
-    }
-  }
-  localStorage.setItem(PRODUCTS_KEY, JSON.stringify(initialProducts));
-  return initialProducts;
-}
+// =========================================
+// 1. LÓGICA DEL SCROLL (Navbar y Barra Sticky)
+// =========================================
+const mainNavbar = document.getElementById('main-navbar');
+const stickyBar = document.getElementById('sticky-filter-bar');
+let lastScrollY = window.scrollY;
 
-function addToCart(product) {
-  const rawCart = localStorage.getItem(CART_KEY);
-  const cart = rawCart ? JSON.parse(rawCart) : [];
-  const existing = cart.find((item) => item.id === product.id);
+if (mainNavbar && stickyBar) {
+  window.addEventListener('scroll', () => {
+    const currentScrollY = window.scrollY;
+    const navHeight = mainNavbar.offsetHeight; // Obtenemos la altura real del navbar
 
-  if (existing) {
-    if (existing.quantity < product.stock) {
-      existing.quantity += 1;
+    // Si bajamos y pasamos la altura del navbar
+    if (currentScrollY > lastScrollY && currentScrollY > navHeight) {
+      // Ocultar navbar (subirlo)
+      mainNavbar.style.transform = 'translateY(-100%)';
+      // Pegar la barra sticky al tope de la pantalla (0px)
+      stickyBar.style.top = '0px';
     } else {
-      alert("No hay más stock disponible para este producto.");
-      return;
+      // Si subimos, mostrar navbar
+      mainNavbar.style.transform = 'translateY(0)';
+      // Bajar la barra sticky justo debajo del navbar
+      stickyBar.style.top = `${navHeight}px`;
     }
-  } else {
-    cart.push({
-      id: product.id,
-      name: product.name,
-      price: product.price,
-      quantity: 1,
-      stock: product.stock
-    });
-  }
 
-  localStorage.setItem(CART_KEY, JSON.stringify(cart));
-  alert(`"${product.name}" agregado al carrito.`);
-}
+    // Efecto de sombra para la barra sticky
+    if (currentScrollY > navHeight) {
+      stickyBar.classList.add('is-stuck');
+    } else {
+      stickyBar.classList.remove('is-stuck');
+    }
 
-function renderCatalog(products) {
-  const grid = document.getElementById("catalog-grid");
-  if (!grid) return;
-
-  if (!products.length) {
-    grid.innerHTML = `<p>No se encontraron productos con esos filtros.</p>`;
-    return;
-  }
-
-  grid.innerHTML = products
-    .map(
-      (item) => `
-      <article class="card">
-        <img src="${item.imageUrl}" alt="${item.name}" />
-        <div>
-          <small>${item.brand} • ${item.sport}</small>
-          <h3>${item.name}</h3>
-          <p>${item.specs}</p>
-          <p><strong>$${item.price}</strong> — Stock: ${item.stock}</p>
-        </div>
-        <button
-          type="button"
-          class="btn-primary"
-          data-id="${item.id}"
-          ${item.stock <= 0 ? "disabled" : ""}
-        >
-          ${item.stock > 0 ? "Agregar al carrito" : "Agotado"}
-        </button>
-      </article>
-    `
-    )
-    .join("");
-
-  grid.querySelectorAll("button[data-id]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const selected = products.find((p) => p.id === btn.dataset.id);
-      if (selected) addToCart(selected);
-    });
+    lastScrollY = currentScrollY;
   });
 }
 
-function initCatalog() {
-  const allProducts = loadProducts();
+// =========================================
+// 2. LÓGICA DE FILTROS Y RENDERIZADO
+// =========================================
+const grid = document.getElementById("catalog-grid");
+
+if (grid) {
   const searchInput = document.getElementById("search-input");
   const sportFilter = document.getElementById("sport-filter");
+  const categoryFilter = document.getElementById("category-filter");
   const maxPriceFilter = document.getElementById("max-price-filter");
+  const countLabel = document.getElementById("catalog-count");
+  const emptyState = document.getElementById("catalog-empty");
+  const clearButton = document.getElementById("btn-clear-filters");
+  const titleLabel = document.getElementById("catalog-title");
 
-  const applyFilters = () => {
-    const query = (searchInput?.value || "").trim().toLowerCase();
-    const sport = sportFilter?.value || "";
-    const maxPrice = parseFloat(maxPriceFilter?.value);
-
-    const filtered = allProducts.filter((item) => {
-      const matchesText =
-        !query ||
-        item.name.toLowerCase().includes(query) ||
-        item.brand.toLowerCase().includes(query);
-      const matchesSport = !sport || item.sport === sport;
-      const matchesPrice = Number.isNaN(maxPrice) || item.price <= maxPrice;
-      return matchesText && matchesSport && matchesPrice;
-    });
-
-    renderCatalog(filtered);
+  const CATEGORY_LABELS = {
+    tablas: "Tablas",
+    ropa: "Ropa",
+    calzado: "Calzado",
+    "ropa,calzado": "Ropa y calzado",
   };
 
-  searchInput?.addEventListener("input", applyFilters);
-  sportFilter?.addEventListener("change", applyFilters);
-  maxPriceFilter?.addEventListener("input", applyFilters);
+  // Título según los filtros: "Calzado de Skate", "Tablas", "Surf", "Todo el catálogo"...
+  const buildTitle = ({ sport, category }) => {
+    const categoryLabel = CATEGORY_LABELS[category.replace(/\s+/g, "").toLowerCase()] || "";
+    if (categoryLabel && sport) return `${categoryLabel} de ${sport}`;
+    return categoryLabel || sport || "Todo el catálogo";
+  };
 
-  renderCatalog(allProducts);
+  const PRODUCT_PAGE = "./product.html";
+  const CATEGORY_WORDS = ["tablas", "ropa", "calzado"];
+
+  // Marca la opción que coincida (sin importar mayúsculas/espacios); si no existe, "Todos".
+  const setSelect = (select, value) => {
+    const wanted = String(value || "").replace(/\s+/g, "").toLowerCase();
+    const option = [...select.options].find((o) => o.value.toLowerCase() === wanted);
+    select.value = option ? option.value : "";
+  };
+
+  // Estado inicial desde la URL: catalog.html?sport=Skate&category=Calzado&q=vans&max=100
+  const params = new URLSearchParams(window.location.search);
+  let sportParam = params.get("sport") || "";
+  let categoryParam = params.get("category") || "";
+  const typeParam = params.get("type") || "";
+
+  // Compatibilidad con enlaces viejos (?sport=Ropa, ?sport=Ropa,Calzado, ?type=board)
+  if (!categoryParam && sportParam) {
+    const parts = sportParam.split(",").map((p) => p.trim().toLowerCase());
+    if (parts.every((p) => CATEGORY_WORDS.includes(p))) {
+      categoryParam = sportParam;
+      sportParam = "";
+    }
+  }
+  if (!categoryParam && typeParam === "board") categoryParam = "Tablas";
+  if (!categoryParam && typeParam === "apparel") categoryParam = "Ropa,Calzado";
+
+  setSelect(sportFilter, sportParam);
+  setSelect(categoryFilter, categoryParam);
+  if (params.get("q")) searchInput.value = params.get("q");
+  if (params.get("max")) maxPriceFilter.value = params.get("max");
+
+  const readState = () => ({
+    sport: sportFilter.value,
+    category: categoryFilter.value,
+    q: searchInput.value.trim(),
+    max: maxPriceFilter.value,
+  });
+
+  const writeUrl = (state) => {
+    const next = new URLSearchParams();
+    if (state.sport) next.set("sport", state.sport);
+    if (state.category) next.set("category", state.category);
+    if (state.q) next.set("q", state.q);
+    if (state.max) next.set("max", state.max);
+
+    const query = next.toString();
+    window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
+  };
+
+  const render = async () => {
+    const state = readState();
+    writeUrl(state);
+    if (titleLabel) titleLabel.textContent = buildTitle(state);
+
+    const products = await getAllProducts({
+      sport: state.sport,
+      category: state.category,
+      q: state.q,
+      maxPrice: state.max || null,
+    });
+
+    if (products.length) {
+      grid.hidden = false;
+      emptyState.hidden = true;
+      mountProductCards(grid, products, { productPage: PRODUCT_PAGE });
+    } else {
+      grid.innerHTML = "";
+      grid.hidden = true;
+      emptyState.hidden = false;
+    }
+
+    countLabel.textContent = products.length === 1 ? "1 producto" : `${products.length} productos`;
+  };
+
+  let debounce;
+  const renderDebounced = (delay = 220) => {
+    clearTimeout(debounce);
+    debounce = setTimeout(render, delay);
+  };
+
+  searchInput.addEventListener("input", () => renderDebounced());
+  sportFilter.addEventListener("change", render);
+  categoryFilter.addEventListener("change", render);
+  maxPriceFilter.addEventListener("input", () => renderDebounced(320));
+
+  clearButton.addEventListener("click", () => {
+    searchInput.value = "";
+    sportFilter.value = "";
+    categoryFilter.value = "";
+    maxPriceFilter.value = "";
+    render();
+    searchInput.focus();
+  });
+
+  render();
 }
-
-initCatalog();

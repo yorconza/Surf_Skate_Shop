@@ -251,16 +251,6 @@
   transition: transform 0.2s;
 }
 
-.product-card img {
-  border-radius: 0;
-  filter: grayscale(100%);
-  transition: filter 0.3s;
-}
-
-.product-card:hover img {
-  filter: grayscale(0%);
-}
-
 .product-card .card-title {
   font-family: var(--font-heading);
   font-size: 1.2rem;

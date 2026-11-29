@@ -1,0 +1,117 @@
+// src/js/profile.js
+// Perfil del usuario: carga la cuenta de la sesión (o una de demostración
+// mientras authService no esté conectado) y guarda los cambios en usersService.
+
+import { getUserById, saveUser } from "../services/usersService.js";
+import { getCurrentUser, setCurrentUser } from "./navbar.js";
+import { showToast } from "./productCard.js";
+
+const DEMO_USER_ID = "user-002";
+
+const els = {
+  heading: document.getElementById("profile-heading"),
+  role: document.getElementById("profile-role"),
+  email: document.getElementById("profile-email"),
+  avatar: document.getElementById("profile-avatar"),
+  note: document.getElementById("profile-demo-note"),
+  form: document.getElementById("profile-form"),
+  name: document.getElementById("profile-name"),
+  emailInput: document.getElementById("profile-email-input"),
+  phone: document.getElementById("profile-phone"),
+  address: document.getElementById("profile-address"),
+  photo: document.getElementById("profile-photo"),
+  error: document.getElementById("profile-error"),
+};
+
+/** @type {any|null} */
+let user = null;
+
+function initials(name) {
+  return String(name ?? "")
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("") || "SS";
+}
+
+function showError(message) {
+  els.error.textContent = message;
+  els.error.hidden = false;
+}
+
+function clearError() {
+  els.error.hidden = true;
+  els.error.textContent = "";
+}
+
+function paint() {
+  els.heading.textContent = user.name;
+  els.role.textContent = user.role === "admin" ? "Administrador" : "Cliente";
+  els.email.textContent = user.email;
+  els.avatar.textContent = initials(user.name);
+
+  els.name.value = user.name ?? "";
+  els.emailInput.value = user.email ?? "";
+  els.phone.value = user.phone ?? "";
+  els.address.value = user.address ?? "";
+}
+
+async function init() {
+  const session = getCurrentUser();
+  const id = session?.id ?? DEMO_USER_ID;
+  els.note.hidden = Boolean(session);
+
+  user = (await getUserById(id)) ?? (await getUserById(DEMO_USER_ID));
+
+  if (!user) {
+    showError("No se pudo cargar el perfil: el usuario no existe.");
+    els.heading.textContent = "Sin datos";
+    els.form.querySelector("button[type='submit']").disabled = true;
+    return;
+  }
+
+  paint();
+}
+
+els.form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  clearError();
+
+  if (!user) return;
+
+  try {
+    const updated = await saveUser(
+      {
+        ...user,
+        name: els.name.value,
+        email: els.emailInput.value,
+        phone: els.phone.value,
+        address: els.address.value,
+      },
+      user.id
+    );
+
+    user = updated;
+    setCurrentUser(updated);
+    paint();
+    showToast("Perfil actualizado.", "success");
+  } catch (error) {
+    showError(error.message);
+  }
+});
+
+els.photo.addEventListener("change", () => {
+  const file = els.photo.files?.[0];
+  if (!file) return;
+
+  // Vista previa local; la subida real corresponde a Firebase Storage.
+  const reader = new FileReader();
+  reader.onload = () => {
+    els.avatar.style.background = `center / cover url(${reader.result})`;
+    els.avatar.textContent = "";
+  };
+  reader.readAsDataURL(file);
+});
+
+init();

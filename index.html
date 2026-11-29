@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./src/css/theme.css" />
   <link rel="stylesheet" href="./src/css/style.css" />
+  <link rel="stylesheet" href="./src/css/catalog.css" />
 </head>
 <body>
 
@@ -82,24 +83,38 @@
         <span class="font-playfair fw-bold fs-3 d-none d-sm-block">Surf &amp; Skate</span>
       </a>
 
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
       
-      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <div class="d-flex align-items-center gap-3 ms-auto ms-lg-4 order-lg-3">
+        <a class="nav-link" href="./pages/cart.html" aria-label="Ver carrito">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16">
+            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/>
+          </svg>
+        </a>
+        <a class="nav-link" href="./pages/login.html" aria-label="Iniciar sesión">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-person" viewBox="0 0 16 16">
+            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+          </svg>
+        </a>
+        <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse justify-content-end order-lg-2" id="navbarNav">
         <ul class="navbar-nav align-items-center gap-4">
-          <li class="nav-item"><a class="nav-link text-uppercase small fw-semibold" href="#catalog-section">Shop</a></li>
-          <li class="nav-item"><a class="nav-link text-uppercase small fw-semibold" href="#">Surf</a></li>
-          <li class="nav-item"><a class="nav-link text-uppercase small fw-semibold" href="#">Skate</a></li>
-          
-          <!-- Icono de Login -->
-          <li class="nav-item d-flex align-items-center ms-2">
-            <a class="nav-link" href="./pages/login.html" aria-label="Iniciar Sesión">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-person" viewBox="0 0 16 16">
-                <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
-              </svg>
-            </a>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-uppercase small fw-semibold" href="./catalog.html" id="catalog-menu" role="button" data-bs-toggle="dropdown" aria-expanded="false">Catálogo</a>
+            <ul class="dropdown-menu rounded-0 border-0 shadow-sm" aria-labelledby="catalog-menu">
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./pages/catalog.html">Todo</a></li>
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./pages/catalog.html?category=Tablas">Tablas</a></li>
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./pages/catalog.html?category=Ropa">Ropa</a></li>
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./pages/catalog.html?category=Calzado">Calzado</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./pages/catalog.html?sport=Surf">Surf</a></li>
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./pages/catalog.html?sport=Skate">Skate</a></li>
+            </ul>
           </li>
+          <li class="nav-item"><a class="nav-link text-uppercase small fw-semibold" href="./pages/about.html">about</a></li>
         </ul>
       </div>
     </div>
@@ -126,7 +141,7 @@
         <div class="carousel-caption">
           <h1 class="display-3 font-playfair mb-3">Ride the<br>Concrete.</h1>
           <p class="font-inter fs-5 text-light opacity-75">Nueva colección de skate y streetwear.</p>
-          <a href="#catalog-section" class="btn btn-light mt-3 px-4 py-2 rounded-0 fw-semibold">Ver Catálogo</a>
+          <a href="./pages/catalog.html" class="btn btn-light mt-3 px-4 py-2 rounded-0 fw-semibold">Ver Catálogo</a>
         </div>
       </div>
       <div class="carousel-item h-100">
@@ -135,7 +150,7 @@
         <div class="carousel-caption">
           <h1 class="display-3 font-playfair mb-3">Chase the<br>Waves.</h1>
           <p class="font-inter fs-5 text-light opacity-75">Tablas, trajes y accesorios para surf.</p>
-          <a href="#catalog-section" class="btn btn-outline-light mt-3 px-4 py-2 rounded-0 fw-semibold">Explorar Surf</a>
+          <a href="./pages/catalog.html?sport=Surf" class="btn btn-outline-light mt-3 px-4 py-2 rounded-0 fw-semibold">Explorar Surf</a>
         </div>
       </div>
       <div class="carousel-item h-100">
@@ -144,14 +159,29 @@
         <div class="carousel-caption">
           <h1 class="display-3 font-playfair mb-3">The Realest<br>Gear.</h1>
           <p class="font-inter fs-5 text-light opacity-75">Equipo probado en las calles y el océano.</p>
-          <a href="#catalog-section" class="btn btn-light mt-3 px-4 py-2 rounded-0 fw-semibold">Nuevos Ingresos</a>
+          <a href="./pages/catalog.html" class="btn btn-light mt-3 px-4 py-2 rounded-0 fw-semibold">Nuevos Ingresos</a>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- DESTACADOS -->
+  <section class="container py-5" id="featured-section">
+    <div class="row g-0 align-items-end mb-4 mt-3">
+      <div class="col-md-8">
+        <span class="font-inter text-uppercase small fw-bold text-muted d-block mb-2" style="letter-spacing: 2px;">Selección</span>
+        <h2 class="font-playfair display-5 mb-2">Destacados</h2>
+        <p class="text-muted font-inter mb-0">Lo que más se está moviendo esta temporada.</p>
+      </div>
+      <div class="col-md-4 text-md-end mt-3 mt-md-0">
+        <a href="./pages/catalog.html" class="btn custom-btn px-4 py-2">Ver catálogo completo</a>
+      </div>
+    </div>
+
+    <div id="featured-grid" class="row g-4"></div>
+  </section>
+
   <!-- NUEVA SECCIÓN: MINI ABOUT (2 Paneles) -->
-    <!-- NUEVA SECCIÓN: MINI ABOUT (2 Paneles) -->
   <section id="about-section" class="container-fluid py-5">
     <!-- align-items-center centra el texto y la imagen verticalmente -->
     <div class="row g-0 align-items-center">
@@ -166,12 +196,11 @@
           <p class="font-inter fs-5 text-muted mb-4" style="max-width: 450px;">
             No solo vendemos tablas y ruedas; vivimos la cultura. Desde los spots más duros de la ciudad hasta las olas de la costa, nuestra misión es darte el mejor equipo para que dejes tu huella.
           </p>
-          <a href="./about.html" class="btn custom-btn px-4 py-2">Conoce más sobre nosotros</a>
+          <a href="./pages/about.html" class="btn custom-btn px-4 py-2">Conoce más sobre nosotros</a>
         </div>
       </div>
 
-      <!-- Panel Derecho: Imagen -->
-      <!-- Le damos padding a la columna para que la imagen no toque los bordes -->
+      <!-- Panel Derecho Imagen -->
       <div class="col-md-6 p-4 p-md-5">
         <div class="about-image-panel w-100"></div>
       </div>
@@ -179,14 +208,14 @@
     </div>
   </section>
 
-  <!-- NUEVA SECCIÓN: CATEGORÍAS (Estilo Vans) -->
+  <!--  CATEGORÍAS -->
   <section id="categories-section" class="container-fluid p-0">
     <div class="row g-0">
       
       <!-- Card Skate -->
       <div class="col-md-4">
-        <a href="#catalog-section" class="category-card text-decoration-none" data-filter="Mujer">
-          <img src="https://images.unsplash.com/photo-1601247309037-a3e434b07906?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Mujer" class="category-img">
+        <a href="./pages/catalog.html?sport=Skate" class="category-card text-decoration-none">
+          <img src="https://images.unsplash.com/photo-1601247309037-a3e434b07906?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Skates" class="category-img">
           <div class="category-overlay"></div>
           <span class="category-title font-inter fw-semibold">Skates</span>
         </a>
@@ -194,17 +223,17 @@
 
       <!-- Card Ropa -->
       <div class="col-md-4">
-        <a href="#catalog-section" class="category-card text-decoration-none" data-filter="Hombre">
-          <img src="https://images.unsplash.com/photo-1555529771-835f59fc5efe?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Hombre" class="category-img">
+        <a href="./pages/catalog.html?category=Ropa,Calzado" class="category-card text-decoration-none">
+          <img src="https://images.unsplash.com/photo-1555529771-835f59fc5efe?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Ropa y Calzado" class="category-img">
           <div class="category-overlay"></div>
-          <span class="category-title font-inter fw-semibold">Ropa</span>
+          <span class="category-title font-inter fw-semibold">Ropa y Calzado</span>
         </a>
       </div>
 
       <!-- Card Surf -->
       <div class="col-md-4">
-        <a href="#catalog-section" class="category-card text-decoration-none" data-filter="Niños">
-          <img src="https://images.unsplash.com/photo-1655715708861-afd9593b4962?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Niños" class="category-img">
+        <a href="./pages/catalog.html?sport=Surf" class="category-card text-decoration-none">
+          <img src="https://images.unsplash.com/photo-1655715708861-afd9593b4962?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Surf" class="category-img">
           <div class="category-overlay"></div>
           <span class="category-title font-inter fw-semibold">Surf</span>
         </a>
@@ -213,36 +242,9 @@
     </div>
   </section>
 
-  <!-- CATÁLOGO -->
-  <main class="container py-5" id="catalog-section">
-    <section class="mb-5 mt-4">
-      <h2 class="font-playfair display-5 mb-2">Nuestro Catálogo</h2>
-      <p class="text-muted font-inter">Tablas, ropa, calzado y accesorios para surf y skate.</p>
-    </section>
-
-    <section class="filters-bar row g-3 mb-5" aria-label="Filtros del catálogo">
-      <div class="col-md-5">
-        <input type="search" id="search-input" class="form-control custom-input" placeholder="Buscar por nombre o marca..." />
-      </div>
-      <div class="col-md-4">
-        <select id="sport-filter" class="form-select custom-input">
-          <option value="">Todas las categorías / deportes</option>
-          <option value="Surf">Surf</option>
-          <option value="Skate">Skate</option>
-          <option value="Calzado">Calzado</option>
-          <option value="Ropa">Ropa</option>
-        </select>
-      </div>
-      <div class="col-md-3">
-        <input type="number" id="max-price-filter" class="form-control custom-input" placeholder="Precio máximo ($)" min="0" />
-      </div>
-    </section>
-
-    <section id="catalog-grid" class="product-grid row g-4"></section>
-  </main>
-
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script type="module" src="./src/js/hero.js"></script>
+  <script type="module" src="./src/js/home.js"></script>
 
 </body>
 </html>

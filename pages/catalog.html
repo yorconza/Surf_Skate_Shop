@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo — Surf &amp; Skate Shop</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../src/css/theme.css" />
+  <link rel="stylesheet" href="../src/css/style.css" />
+  <link rel="stylesheet" href="../src/css/catalog.css" />
+</head>
+<body class="catalog-page">
+
+  <!-- NAVBAR -->
+  <nav id="main-navbar" class="navbar navbar-expand-lg fixed-top navbar-light scrolled">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+        <img src="../public/logo.svg" alt="Surf &amp; Skate Shop" class="logo-svg" width="45" height="45" />
+        <span class="font-playfair fw-bold fs-3 d-none d-sm-block">Surf &amp; Skate</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-3 ms-auto ms-lg-4 order-lg-3">
+        <a class="nav-link" href="./cart.html" aria-label="Ver carrito">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16">
+            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/>
+          </svg>
+        </a>
+        <a class="nav-link" href="./login.html" aria-label="Iniciar sesión">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-person" viewBox="0 0 16 16">
+            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+          </svg>
+        </a>
+        <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse justify-content-end order-lg-2" id="navbarNav">
+        <ul class="navbar-nav align-items-center gap-4">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-uppercase small fw-semibold" href="./catalog.html" id="catalog-menu" role="button" data-bs-toggle="dropdown" aria-expanded="false">Catálogo</a>
+            <ul class="dropdown-menu rounded-0 border-0 shadow-sm" aria-labelledby="catalog-menu">
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html">Todo</a></li>
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?category=Tablas">Tablas</a></li>
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?category=Ropa">Ropa</a></li>
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?category=Calzado">Calzado</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?sport=Surf">Surf</a></li>
+              <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?sport=Skate">Skate</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link text-uppercase small fw-semibold" href="./about.html">about</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  
+
+    <!-- BARRA STICKY: título dinámico + filtros + contador -->
+  <div id="sticky-filter-bar" class="sticky-filter-bar w-100">
+    <div class="container pt-3 pb-3">
+
+      <h1 id="catalog-title" class="catalog-bar-title">Catálogo</h1>
+
+      <div class="d-flex justify-content-between align-items-center">
+        <button class="btn btn-link text-dark text-decoration-none p-0 d-flex align-items-center gap-2 filter-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas">
+          <span class="text-uppercase small fw-bold" style="letter-spacing: 0.05em;">Mostrar Filtros</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.128.334L10 8.692V13.5a.5.5 0 0 1-.342.474l-3 1A.5.5 0 0 1 6 14.5V8.692L1.628 3.834A.5.5 0 0 1 1.5 3.5v-2zM2.5 2v1.308l4.372 4.858A.5.5 0 0 1 7 8.5v5.306l2-.666V8.5a.5.5 0 0 1 .128-.334L13.5 3.308V2h-11z"/>
+          </svg>
+        </button>
+
+        <p class="catalog-count mb-0" id="catalog-count" aria-live="polite">Cargando…</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL DE PRODUCTOS -->
+  <main class="container pb-5 pt-4">
+    <div id="catalog-grid" class="row g-4"></div>
+
+    <div id="catalog-empty" class="catalog-empty" hidden>
+      <h2 class="font-playfair">Sin resultados</h2>
+      <p class="text-muted font-inter">No encontramos productos con esos filtros.</p>
+      <a href="./catalog.html" class="btn custom-btn px-4 py-2">Ver todo el catálogo</a>
+    </div>
+  </main>
+
+  <!-- OFFCANVAS: PANEL DE FILTROS -->
+  <div class="offcanvas offcanvas-end custom-offcanvas" tabindex="-1" id="filterOffcanvas">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title font-playfair fs-3">Filtros</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div class="d-flex flex-column gap-4 flex-grow-1">
+        <div>
+          <label for="search-input" class="form-label text-uppercase small fw-bold text-muted mb-2">Buscar</label>
+          <input type="search" id="search-input" class="form-control custom-input" placeholder="Nombre o marca..." />
+        </div>
+        <div>
+          <label for="category-filter" class="form-label text-uppercase small fw-bold text-muted mb-2">Categoría</label>
+          <select id="category-filter" class="form-select custom-input">
+            <option value="">Todas</option>
+            <option value="Tablas">Tablas</option>
+            <option value="Ropa">Ropa</option>
+            <option value="Calzado">Calzado</option>
+            <option value="Ropa,Calzado">Ropa y calzado</option>
+          </select>
+        </div>
+        <div>
+          <label for="sport-filter" class="form-label text-uppercase small fw-bold text-muted mb-2">Deporte</label>
+          <select id="sport-filter" class="form-select custom-input">
+            <option value="">Todos</option>
+            <option value="Surf">Surf</option>
+            <option value="Skate">Skate</option>
+          </select>
+        </div>
+        <div>
+          <label for="max-price-filter" class="form-label text-uppercase small fw-bold text-muted mb-2">Precio máximo</label>
+          <input type="number" id="max-price-filter" class="form-control custom-input" placeholder="Sin límite ($)" min="0" step="1" />
+        </div>
+      </div>
+      <div class="mt-4 pt-4 border-top">
+        <button type="button" id="btn-clear-filters" class="btn btn-dark w-100 rounded-0 py-2 text-uppercase small fw-semibold mb-2">Limpiar filtros</button>
+        <button type="button" class="btn btn-outline-dark w-100 rounded-0 py-2 text-uppercase small fw-semibold" data-bs-dismiss="offcanvas">Ver resultados</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="../src/js/catalog.js"></script>
+</body>
+</html>
