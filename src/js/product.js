@@ -5,6 +5,7 @@
 import { getProductById, getRelatedProducts } from "../services/productsService.js";
 import { addToCart } from "../services/cartService.js";
 import { mountProductCards, showToast, formatPrice } from "./productCard.js";
+import { mountReviews } from "./productReviews.js";
 
 const view = document.getElementById("product-view");
 const loading = document.getElementById("product-loading");
@@ -216,6 +217,8 @@ async function init() {
 
     loading.hidden = true;
     view.hidden = false;
+
+    mountReviews(product);
 
     const related = await getRelatedProducts(product, 4);
     if (related.length) {

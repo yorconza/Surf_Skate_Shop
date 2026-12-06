@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// ============================================================================
+// Surf & Skate Shop — Reglas de Firebase Storage
+//
+// Ruta: reviews/{productId}/{userId}/{fileName}
+//
+// - Lectura pública: las fotos de las reseñas las ve cualquier visitante.
+// - Escritura solo del dueño, con imágenes de hasta 5 MB y formatos JPG,
+//   PNG o WebP.
+// - No se permite sobrescribir ni mover archivos de otra persona, y el nombre
+//   del archivo se restringe para evitar rutas arbitrarias.
+//
+// La verificación de compra (que el usuario haya comprado el producto) no se
+// puede consultar desde Storage sin una consulta; se valida en Firestore al
+// crear el documento de la reseña, que es el que publica la imagen.
+// ============================================================================
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    match /reviews/{productId}/{userId}/{fileName} {
+      allow read: if true;
+
+      allow create: if isOwner(userId)
+        && productId.matches('^[A-Za-z0-9_-]{1,60}$')
+        && fileName.matches('^[A-Za-z0-9._-]{1,120}$')
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+
+      // Sin actualizaciones: para cambiar la foto se borra y se vuelve a subir.
+      allow update: if false;
+
+      allow delete: if isOwner(userId);
+    }
+
+    // Todo lo demás queda cerrado.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

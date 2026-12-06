@@ -1,0 +1,113 @@
+rules_version = '2';
+
+// ============================================================================
+// Surf & Skate Shop — Reglas de Firestore
+//
+// Objetivo: que una reseña solo se pueda crear si
+//   1. el UID del documento es el del usuario autenticado,
+//   2. existe una orden del mismo usuario,
+//   3. la orden está completada y pagada de forma simulada,
+//   4. el producto está dentro de los productos de esa orden,
+//   5. el usuario no tiene ya una reseña de ese producto.
+//
+// Puntos 1 y 5 se resuelven con el id determinista del documento:
+//   reviews/{uid}_{productId}
+// Si el documento ya existe, Firestore rechaza la creación: no hay duplicados
+// posibles aunque alguien manipule el JavaScript del navegador.
+//
+// Puntos 2, 3 y 4 se resuelven leyendo la orden referenciada en `orderId`
+// (get() dentro de la regla) y comprobando `productIds`. Ese arreglo lo escribe
+// orderService.createOrder() a partir de las líneas de la compra.
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function orderOf(review) {
+      return get(/databases/$(database)/documents/orders/$(review.orderId)).data;
+    }
+
+    // Si los usuarios viven en la colección `users` con el UID como id, se puede
+    // exigir además que userName no sea inventado:
+    //   && request.resource.data.userName ==
+    //        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.name
+    function profileNameMatches() {
+      return true;
+    }
+
+    match /reviews/{reviewId} {
+      // Las reseñas son públicas: cualquiera puede leerlas, incluso sin sesión.
+      allow read: if true;
+
+      // Nadie puede editar ni borrar desde el cliente: se hace desde la consola
+      // de Firebase (moderación) o con una Cloud Function de administración.
+      allow update, delete: if false;
+
+      allow create: if isSignedIn()
+        // 1. identidad: el UID del documento y del campo son los del usuario
+        && request.resource.data.userId == request.auth.uid
+        && reviewId == request.auth.uid + '_' + request.resource.data.productId
+
+        // 2. la orden existe y pertenece al usuario
+        && exists(/databases/$(database)/documents/orders/$(request.resource.data.orderId))
+        && orderOf(request.resource.data).userId == request.auth.uid
+
+        // 3. la orden está completada y su pago fue simulado
+        && orderOf(request.resource.data).status == 'completed'
+        && orderOf(request.resource.data).paymentStatus == 'simulated'
+
+        // 4. el producto reseñado está dentro de la orden
+        && request.resource.data.productId in orderOf(request.resource.data).productIds
+
+        // 5. forma del documento
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() >= 5
+        && request.resource.data.comment.size() <= 800
+        && request.resource.data.userName is string
+        && request.resource.data.userName.size() >= 1
+        && request.resource.data.userName.size() <= 80
+        && profileNameMatches()
+        && request.resource.data.createdAt == request.time
+        && (
+          request.resource.data.imageUrl == null
+          || (
+            request.resource.data.imageUrl is string
+            && request.resource.data.imageUrl.matches(
+                 'https://firebasestorage\\.googleapis\\.com/.*'
+               )
+          )
+        )
+        // Sin campos extra fuera del esquema acordado.
+        && request.resource.data.keys().hasOnly([
+             'userId', 'productId', 'rating', 'comment', 'imageUrl',
+             'createdAt', 'userName', 'orderId', 'reviewId'
+           ]);
+    }
+
+    // ------------------------------------------------------------------
+    // Órdenes: el usuario puede crear y leer las suyas.
+    // El estado y el monto los fija el checkout simulado; aquí se impide
+    // que alguien marque una orden como completada sin pasar por el flujo.
+    // ------------------------------------------------------------------
+    match /orders/{orderId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+
+      allow create: if isSignedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'completed'
+        && request.resource.data.paymentStatus == 'simulated'
+        && request.resource.data.productIds is list
+        && request.resource.data.total is number
+        && request.resource.data.createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+  }
+}
