@@ -275,6 +275,10 @@ payButton.addEventListener("click", async () => {
       shipping: SHIPPING,
       total: subtotal + SHIPPING,
       paymentMethod: paymentMethod(),
+      // El pago es simulado y se aprueba al instante: la orden queda completada,
+      // que es lo que habilita las reseñas verificadas del producto.
+      status: "completed",
+      paymentStatus: "simulated",
     });
 
     clearCart();
