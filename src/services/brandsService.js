@@ -1,33 +1,18 @@
 // src/services/brandsService.js
-// CRUD de marcas. Es una colección propia, no una capa sobre productos.
-// Regla: no se puede borrar una marca que esté en uso por algún producto.
-
-import { brands as seedBrands } from "../data/mockData.js";
-import { readCollection, writeCollection } from "./storageService.js";
+// CRUD de marcas sobre Firestore. No se borra una marca en uso por algún producto.
+import { collection, doc, getDocs, getDoc, addDoc, updateDoc, deleteDoc } from "firebase/firestore";
+import { db } from "../config/firebase.js";
 import { getAllProducts } from "./productsService.js";
 
-const BRANDS_KEY = "surfskate_brands";
+const BRANDS = "brands";
 
-function readBrands() {
-  return readCollection(BRANDS_KEY, seedBrands);
+async function readBrands() {
+  const snap = await getDocs(collection(db, BRANDS));
+  return snap.docs
+    .map((d) => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => String(a.name).localeCompare(String(b.name)));
 }
 
-function writeBrands(list) {
-  writeCollection(BRANDS_KEY, list);
-}
-
-function nextId(list) {
-  const max = list.reduce(
-    (highest, brand) => Math.max(highest, Number(String(brand.id).split("-")[1]) || 0),
-    0
-  );
-  return `brand-${String(max + 1).padStart(3, "0")}`;
-}
-
-/**
- * @param {any} data
- * @returns {string[]}
- */
 export function validateBrand(data = {}) {
   const errors = [];
   if (!String(data.name ?? "").trim()) errors.push("El nombre de la marca es obligatorio.");
@@ -35,22 +20,15 @@ export function validateBrand(data = {}) {
   return errors;
 }
 
-/** @returns {Promise<Array<{ id: string, name: string, country: string, active: boolean }>>} */
 export async function listBrands() {
-  return readBrands().map((brand) => ({ ...brand }));
+  return readBrands();
 }
 
-/** @param {string} id */
 export async function getBrandById(id) {
-  const brand = readBrands().find((item) => item.id === id);
-  return brand ? { ...brand } : null;
+  const snap = await getDoc(doc(db, BRANDS, id));
+  return snap.exists() ? { id: snap.id, ...snap.data() } : null;
 }
 
-/**
- * Crea o actualiza una marca.
- * @param {any} data
- * @param {string|null} id
- */
 export async function saveBrand(data, id = null) {
   const errors = validateBrand(data);
   if (errors.length) throw new Error(errors.join(" "));
@@ -58,34 +36,24 @@ export async function saveBrand(data, id = null) {
   const name = String(data.name).trim();
   const country = String(data.country).trim();
   const active = data.active !== false;
-  const list = readBrands();
 
-  const duplicated = list.some(
-    (brand) => brand.name.toLowerCase() === name.toLowerCase() && brand.id !== id
-  );
-  if (duplicated) throw new Error(`Ya existe una marca llamada "${name}".`);
-
-  if (id) {
-    const index = list.findIndex((brand) => brand.id === id);
-    if (index === -1) throw new Error("La marca no existe.");
-    list[index] = { ...list[index], name, country, active };
-    writeBrands(list);
-    return { ...list[index] };
+  const list = await readBrands();
+  if (list.some((brand) => brand.name.toLowerCase() === name.toLowerCase() && brand.id !== id)) {
+    throw new Error(`Ya existe una marca llamada "${name}".`);
   }
 
-  const brand = { id: nextId(list), name, country, active };
-  list.push(brand);
-  writeBrands(list);
-  return { ...brand };
+  if (id) {
+    if (!list.some((brand) => brand.id === id)) throw new Error("La marca no existe.");
+    await updateDoc(doc(db, BRANDS, id), { name, country, active });
+    return { id, name, country, active };
+  }
+
+  const ref = await addDoc(collection(db, BRANDS), { name, country, active });
+  return { id: ref.id, name, country, active };
 }
 
-/**
- * Elimina una marca si ningún producto la usa.
- * @param {string} id
- */
 export async function deleteBrand(id) {
-  const list = readBrands();
-  const brand = list.find((item) => item.id === id);
+  const brand = await getBrandById(id);
   if (!brand) throw new Error("La marca no existe.");
 
   const products = await getAllProducts();
@@ -97,6 +65,5 @@ export async function deleteBrand(id) {
       `No se puede eliminar "${brand.name}": la usan ${inUse.length} producto(s). Cámbiales la marca primero.`
     );
   }
-
-  writeBrands(list.filter((item) => item.id !== id));
+  await deleteDoc(doc(db, BRANDS, id));
 }

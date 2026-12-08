@@ -32,6 +32,7 @@ function buildFields() {
   buildForm(fieldsBox, [
     { name: "name", label: "Nombre completo", type: "text", required: true, placeholder: "Ana Rojas" },
     { name: "email", label: "Correo", type: "text", required: true, placeholder: "ana@correo.com" },
+    { name: "password", label: "Contraseña (solo al crear una cuenta nueva)", type: "text", placeholder: "Mínimo 6 caracteres" },
     {
       name: "role",
       label: "Rol",

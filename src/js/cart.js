@@ -8,7 +8,9 @@
 import { getCart, updateQuantity, removeFromCart, clearCart } from "../services/cartService.js";
 import { createOrder } from "../services/orderService.js";
 import { getCurrentUser } from "./navbar.js";
+import { notifyOrderCreated } from "../services/notificationService.js";
 import { escapeHtml, formatPrice, showToast } from "./productCard.js";
+import { getUserById } from "../services/usersService.js";
 import {
   formatCardNumber,
   formatCvc,
@@ -142,15 +144,21 @@ clearButton.addEventListener("click", () => {
   showToast("Carrito vacío.", "success");
 });
 
-function fillFromSession() {
-  const user = getCurrentUser();
-  if (!user) return;
+async function fillFromSession() {
+  const session = getCurrentUser();
+  if (!session) return;
 
-  els.name.value ||= user.name ?? "";
-  els.email.value ||= user.email ?? "";
-  els.phone.value ||= formatPhoneCR(user.phone ?? "");
-  els.address.value ||= user.address ?? "";
-  els.city.value ||= user.city ?? "";
+  // Con sesión iniciada, el aviso "¿Ya tienes cuenta?" sobra.
+  document.getElementById("login-hint")?.remove();
+
+  // Trae el perfil completo de Firestore (teléfono, dirección, ciudad).
+  const profile = (await getUserById(session.id).catch(() => null)) ?? session;
+
+  els.name.value ||= profile.name ?? "";
+  els.email.value ||= profile.email ?? "";
+  els.phone.value ||= formatPhoneCR(profile.phone ?? "");
+  els.address.value ||= profile.address ?? "";
+  els.city.value ||= profile.city ?? "";
 }
 
 function markInvalid(fields) {
@@ -243,6 +251,12 @@ payButton.addEventListener("click", async () => {
   const cart = getCart();
   if (!cart.length) return showToast("Tu carrito está vacío.", "danger");
 
+  if (!getCurrentUser()) {
+    showToast("Inicia sesión para completar la compra.", "danger");
+    setTimeout(() => (window.location.href = "./login.html"), 1200);
+    return;
+  }
+
   const check = validateShipping();
   if (!check.ok) return showToast(check.error, "danger");
 
@@ -284,6 +298,7 @@ payButton.addEventListener("click", async () => {
     clearCart();
     render();
     showSuccess(order);
+    notifyOrderCreated(order).catch(() => {});
   } catch (error) {
     showToast(error.message, "danger");
   } finally {

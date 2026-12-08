@@ -1,3 +1,6 @@
+import { onAuthStateChanged, signOut } from "firebase/auth";
+import { auth } from "../config/firebase.js";
+
 const SESSION_KEY = "surfskate_session";
 
 export function getCurrentUser() {
@@ -66,7 +69,8 @@ export function renderNavbar() {
 
   const logoutBtn = document.getElementById("btn-logout");
   if (logoutBtn) {
-    logoutBtn.addEventListener("click", () => {
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
       setCurrentUser(null);
       window.location.href = `${prefix}/index.html`;
     });
@@ -74,3 +78,11 @@ export function renderNavbar() {
 }
 
 if (typeof document !== "undefined") renderNavbar();
+
+// Si Firebase cierra la sesión (token vencido, otra pestaña), limpia la sesión local.
+onAuthStateChanged(auth, (fbUser) => {
+  if (!fbUser && getCurrentUser()) {
+    setCurrentUser(null);
+    renderNavbar();
+  }
+});

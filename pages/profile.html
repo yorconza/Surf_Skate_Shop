@@ -53,7 +53,7 @@
               <li><a class="dropdown-item font-inter small text-uppercase" href="./catalog.html?sport=Calzado">Calzado</a></li>
             </ul>
           </li>
-          <li class="nav-item"><a class="nav-link text-uppercase small fw-semibold" href="./pages/about.html">about</a></li>
+          <li class="nav-item"><a class="nav-link text-uppercase small fw-semibold" href="./about.html">about</a></li>
         </ul>
       </div>
     </div>
@@ -96,7 +96,7 @@
               </div>
               <div class="col-md-6">
                 <label class="form-label text-uppercase small fw-bold text-muted" for="profile-email-input">Correo electrónico</label>
-                <input type="email" id="profile-email-input" class="form-control custom-input" required />
+                <input type="email" id="profile-email-input" class="form-control custom-input" readonly required />
               </div>
               <div class="col-md-6">
                 <label class="form-label text-uppercase small fw-bold text-muted" for="profile-phone">Teléfono</label>
@@ -117,8 +117,10 @@
 
             <div class="d-flex flex-wrap gap-2 mt-4">
               <button type="submit" class="btn custom-btn px-4 py-2">Guardar cambios</button>
+              <button type="button" id="btn-notifications" class="btn btn-outline-dark">Activar notificaciones</button>
               <a href="./cart.html" class="btn btn-outline-dark rounded-0 px-4 py-2">Ver mi carrito</a>
               <a href="./receipt.html" class="btn btn-outline-dark rounded-0 px-4 py-2">Último recibo</a>
+              <button type="button" id="btn-logout" class="btn btn-outline-danger">Cerrar sesión</button>
             </div>
           </form>
         </section>
