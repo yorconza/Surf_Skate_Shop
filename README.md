@@ -66,3 +66,83 @@ sequenceDiagram
   DB-->>Frontend: Transacción Exitosa / Orden Creada
   Frontend->>Storage: (Opcional) Guarda comprobante digital
   Frontend-->>Cliente: Muestra recibo digital y dispara Notificación de Confirmación
+
+sequenceDiagram
+  autonumber
+  actor Admin
+  participant UI as Vista CRUD Tablas
+  participant Service as boardsService
+  participant DB as Firestore DB
+
+  Admin->>UI: Llena formulario de tabla y guarda
+  UI->>Service: saveBoard(datos)
+  Service->>DB: Guarda o actualiza el registro
+  DB-->>Service: Confirmación de guardado
+  Service-->>UI: Actualiza tabla en pantalla
+  UI-->>Admin: Muestra mensaje de confirmación
+
+sequenceDiagram
+  autonumber
+  actor Admin
+  participant UI as Vista CRUD Ropa y Calzado
+  participant Service as apparelService
+  participant Storage as Firebase Storage
+  participant DB as Firestore DB
+
+  Admin->>UI: Ingresa datos de prenda/calzado y adjunta imagen
+  UI->>Service: saveApparel(datos, archivo)
+  opt Imagen seleccionada
+    Service->>Storage: Sube imagen a carpeta "products/"
+    Storage-->>Service: Retorna URL pública
+  end
+  Service->>DB: Guarda o actualiza registro en "apparel" / "products"
+  DB-->>Service: Confirmación de operación
+  Service-->>UI: Actualiza listado en pantalla
+  UI-->>Admin: Muestra notificación de guardado
+
+sequenceDiagram
+  autonumber
+  actor Admin
+  participant UI as Vista CRUD Marcas
+  participant Service as brandsService
+  participant DB as Firestore DB
+
+  Admin->>UI: Completa formulario de marca/categoría
+  UI->>Service: saveBrand(datos)
+  Service->>DB: Inserta o actualiza documento en "brands"
+  DB-->>Service: Confirmación de escritura
+  Service-->>UI: Refresca tabla de marcas
+  UI-->>Admin: Confirma cambios realizados
+
+
+sequenceDiagram
+  autonumber
+  actor Admin
+  participant UI as Vista CRUD Clientes
+  participant Service as usersService
+  participant DB as Firestore DB
+
+  Admin->>UI: Consulta o edita información/rol de cliente
+  UI->>Service: getUsers() / updateUser(id, datos)
+  Service->>DB: Lee o actualiza documentos en "users"
+  DB-->>Service: Devuelve registros actualizados
+  Service-->>UI: Renderiza listado de clientes
+  UI-->>Admin: Muestra datos actualizados
+
+sequenceDiagram
+  autonumber
+  actor Admin
+  participant UI as Vista Reportes
+  participant Service as reportService
+  participant DB as Firestore DB
+  participant PDF as Librería jsPDF
+
+  Admin->>UI: Selecciona consulta (Inventario, Stock Bajo o Ventas)
+  UI->>Service: getIndicators(filtros)
+  Service->>DB: Consulta colecciones "products" / "orders"
+  DB-->>Service: Retorna registros filtrados
+  Service-->>UI: Muestra indicadores y tabla en pantalla
+  Admin->>UI: Presiona "Exportar PDF"
+  UI->>Service: exportPDF(datos)
+  Service->>PDF: Genera documento con encabezados, tabla y totales
+  PDF-->>Admin: Descarga archivo .pdf
