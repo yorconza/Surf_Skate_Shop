@@ -67,6 +67,7 @@ sequenceDiagram
   Frontend->>Storage: (Opcional) Guarda comprobante digital
   Frontend-->>Cliente: Muestra recibo digital y dispara Notificación de Confirmación
 
+
 sequenceDiagram
   autonumber
   actor Admin
@@ -145,4 +146,4 @@ sequenceDiagram
   Admin->>UI: Presiona "Exportar PDF"
   UI->>Service: exportPDF(datos)
   Service->>PDF: Genera documento con encabezados, tabla y totales
-  PDF-->>Admin: Descarga archivo .pdf
+  PDF-->>Admin: Descarga archivo .pdf```
