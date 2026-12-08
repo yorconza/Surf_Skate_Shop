@@ -46,9 +46,8 @@ El proyecto consiste en desarrollar una aplicación web de comercio electrónico
 
 ---
 
-## 5. Diagramas de secuencia UML 
+## 5. Diagramas de secuencia UML (Mermaid)
 
-### 5.1 Proceso principal (Carrito, orden y descuento de stock)
 ```mermaid
 sequenceDiagram
   autonumber
@@ -66,8 +65,9 @@ sequenceDiagram
   DB-->>Frontend: Transacción Exitosa / Orden Creada
   Frontend->>Storage: (Opcional) Guarda comprobante digital
   Frontend-->>Cliente: Muestra recibo digital y dispara Notificación de Confirmación
+```
 
-
+```mermaid
 sequenceDiagram
   autonumber
   actor Admin
@@ -81,7 +81,9 @@ sequenceDiagram
   DB-->>Service: Confirmación de guardado
   Service-->>UI: Actualiza tabla en pantalla
   UI-->>Admin: Muestra mensaje de confirmación
+```
 
+```mermaid
 sequenceDiagram
   autonumber
   actor Admin
@@ -100,7 +102,9 @@ sequenceDiagram
   DB-->>Service: Confirmación de operación
   Service-->>UI: Actualiza listado en pantalla
   UI-->>Admin: Muestra notificación de guardado
+```
 
+```mermaid
 sequenceDiagram
   autonumber
   actor Admin
@@ -114,8 +118,9 @@ sequenceDiagram
   DB-->>Service: Confirmación de escritura
   Service-->>UI: Refresca tabla de marcas
   UI-->>Admin: Confirma cambios realizados
+```
 
-
+```mermaid
 sequenceDiagram
   autonumber
   actor Admin
@@ -129,7 +134,9 @@ sequenceDiagram
   DB-->>Service: Devuelve registros actualizados
   Service-->>UI: Renderiza listado de clientes
   UI-->>Admin: Muestra datos actualizados
+```
 
+```mermaid
 sequenceDiagram
   autonumber
   actor Admin
@@ -146,4 +153,27 @@ sequenceDiagram
   Admin->>UI: Presiona "Exportar PDF"
   UI->>Service: exportPDF(datos)
   Service->>PDF: Genera documento con encabezados, tabla y totales
-  PDF-->>Admin: Descarga archivo .pdf```
+  PDF-->>Admin: Descarga archivo .pdf
+```
+
+---
+
+## 6. Conclusiones
+
+### 6.1 Logro de objetivos
+Se logró implementar la plataforma web **Surf & Skate Shop** integrando autenticación de usuarios y gestión de perfiles con roles diferenciados, los cuatro mantenimientos CRUD solicitados (tablas, ropa y calzado, marcas/categorías y clientes), el proceso transaccional de carrito de compras con actualización automática de stock y la generación de consultas con indicadores exportables a PDF, documentando cada flujo mediante diagramas de secuencia UML en Mermaid.
+
+### 6.2 ¿Qué quedó pendiente por finalizar?
+- Endurecer las reglas de seguridad de Firestore y Storage en entorno de producción para restringir operaciones administrativas exclusivamente a usuarios con rol `admin` verificado en servidor.
+- Automatizar el envío de notificaciones push mediante Cloud Functions ante cambios de estado en las órdenes de compra (por ejemplo, de *Pendiente* a *Entregado*).
+- Ampliar la cobertura de pruebas de concurrencia cuando múltiples clientes adquieren simultáneamente las últimas unidades de un mismo artículo.
+
+### 6.3 Pasos para dar continuidad al proyecto
+1. Integrar una pasarela de pagos real (como Stripe o confirmación automatizada de SINPE Móvil) previo al registro definitivo de la orden.
+2. Incorporar un panel administrativo de analítica histórica con gráficos de ventas mensuales, rotación de inventario y productos más demandados.
+3. Añadir seguimiento logístico de pedidos para el cliente, recuperación de contraseña por correo y control de variantes por talla y color.
+
+### 6.4 Valoración de Google Firebase frente a bases de datos relacionales (MySQL / SQL Server)
+En comparación con sistemas gestores relacionales tradicionales utilizados previamente como **MySQL** y **SQL Server**, **Google Firebase** ofrece una arquitectura orientada al cliente que agiliza la entrega al integrar autenticación, base de datos, almacenamiento de archivos y hosting en una sola plataforma:
+- **Ventajas de Firebase:** Reducción de configuración de infraestructura backend tradicional, sincronización de datos en tiempo real, autenticación lista con correo y proveedores externos (Google), escalabilidad administrada y despliegue directo mediante Firebase Hosting.
+- **Desventajas frente a MySQL / SQL Server:** Ausencia de consultas relacionales complejas (`JOIN`, agrupaciones avanzadas o subconsultas nativas), necesidad de desnormalizar datos entre colecciones, menor flexibilidad para reportes analíticos complejos sin consultas adicionales y dependencia directa de las cuotas de lectura y escritura en la nube.
