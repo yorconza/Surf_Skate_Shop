@@ -8,7 +8,7 @@
 import { getCart, updateQuantity, removeFromCart, clearCart } from "../services/cartService.js";
 import { createOrder } from "../services/orderService.js";
 import { getCurrentUser } from "./navbar.js";
-import { notifyOrderCreated } from "../services/notificationService.js";
+import { ensureNotifications, notifyOrderCreated } from "../services/notificationService.js";
 import { escapeHtml, formatPrice, showToast } from "./productCard.js";
 import { getUserById } from "../services/usersService.js";
 import {
@@ -265,6 +265,8 @@ payButton.addEventListener("click", async () => {
 
   payButton.disabled = true;
   payButton.textContent = "Procesando…";
+  // Pide permiso de notificaciones (solo la primera vez) mientras se procesa el pago.
+  const notificationsReady = ensureNotifications(getCurrentUser().id);
 
   try {
     const subtotal = cart.reduce((total, line) => total + line.price * line.quantity, 0);
@@ -298,7 +300,9 @@ payButton.addEventListener("click", async () => {
     clearCart();
     render();
     showSuccess(order);
-    notifyOrderCreated(order).catch(() => {});
+    notificationsReady.then((granted) => {
+      if (granted) notifyOrderCreated(order);
+    });
   } catch (error) {
     showToast(error.message, "danger");
   } finally {

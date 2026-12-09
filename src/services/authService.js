@@ -11,6 +11,7 @@ import {
 import { doc, getDoc, setDoc, serverTimestamp } from "firebase/firestore";
 import { auth, db } from "../config/firebase.js";
 import { getCurrentUser, setCurrentUser } from "../js/navbar.js";
+import { markWelcomePending } from "./notificationService.js";
 
 const googleProvider = new GoogleAuthProvider();
 
@@ -79,6 +80,7 @@ async function ensureProfile(fbUser, extra = {}) {
 }
 
 function finish(session, redirects) {
+  markWelcomePending();
   setCurrentUser(session);
   const { redirectAdmin, redirectClient } = { ...DEFAULT_REDIRECTS, ...redirects };
   window.location.replace(session.role === "admin" ? redirectAdmin : redirectClient);

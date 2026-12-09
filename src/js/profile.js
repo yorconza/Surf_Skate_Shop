@@ -6,7 +6,7 @@
 import { getUserById, saveUser } from "../services/usersService.js";
 import { requireAuth, logout } from "../services/authService.js";
 import { uploadImage } from "../services/uploadService.js";
-import { enableNotifications, disableNotifications, notificationsEnabled } from "../services/notificationService.js";
+import { enableNotifications, disableNotifications, notificationsEnabled, welcomeIfPending } from "../services/notificationService.js";
 import { getCurrentUser, setCurrentUser } from "./navbar.js";
 import { showToast } from "./productCard.js";
 import { formatPhoneCR, isValidPhoneCR } from "./formatters.js";
@@ -98,6 +98,7 @@ async function init() {
     return;
   }
   paint();
+  welcomeIfPending(user.name);
 }
 
 els.form.addEventListener("submit", async (event) => {
