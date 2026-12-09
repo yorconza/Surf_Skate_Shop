@@ -1,7 +1,6 @@
 // src/services/reviewsService.js
 // Reseñas verificadas de productos.
 //
-// El proyecto todavía guarda los datos en localStorage (storageService.js);
 // este servicio sigue el mismo patrón que productsService/orderService para que,
 // al conectar Firebase, solo cambien readReviews/writeReviews y la subida de la
 // imagen. El documento de reseña conserva exactamente la forma pedida:
