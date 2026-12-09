@@ -102,7 +102,7 @@ export async function register({ name, email, password, address, phone, city }, 
       phone: phone?.trim(),
       city: city?.trim(),
     });
-    return finish(session, redirects);
+    return session;;
   } catch (error) {
     throw friendly(error);
   }

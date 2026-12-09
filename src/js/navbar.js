@@ -79,10 +79,65 @@ export function renderNavbar() {
 
 if (typeof document !== "undefined") renderNavbar();
 
-// Si Firebase cierra la sesión (token vencido, otra pestaña), limpia la sesión local.
-onAuthStateChanged(auth, (fbUser) => {
-  if (!fbUser && getCurrentUser()) {
+// ---------------- Sesión: sincronización e inactividad ----------------
+const IDLE_LIMIT_MS = 30 * 60 * 1000; // 30 minutos (para probar, pon 60 * 1000)
+const ACTIVITY_KEY = "surfskate_last_activity";
+
+function markActivity() {
+  try {
+    localStorage.setItem(ACTIVITY_KEY, String(Date.now()));
+  } catch {
+    // almacenamiento no disponible: se ignora
+  }
+}
+
+function lastActivity() {
+  return Number(localStorage.getItem(ACTIVITY_KEY)) || 0;
+}
+
+async function logoutIfIdle() {
+  if (!auth.currentUser) return;
+  const last = lastActivity();
+  if (last && Date.now() - last > IDLE_LIMIT_MS) {
+    await signOut(auth);
     setCurrentUser(null);
-    renderNavbar();
+    window.location.replace(`${getBasePrefix()}/pages/login.html`);
+  }
+}
+
+// Si Firebase cierra la sesión (token vencido, otra pestaña, logout), limpia lo local.
+onAuthStateChanged(auth, (fbUser) => {
+  if (!fbUser) {
+    localStorage.removeItem(ACTIVITY_KEY);
+    if (getCurrentUser()) {
+      setCurrentUser(null);
+      renderNavbar();
+    }
   }
 });
+
+if (typeof window !== "undefined") {
+  // Al cargar la página: primero revisa si pasó demasiado tiempo, luego marca actividad.
+  auth.authStateReady().then(async () => {
+    await logoutIfIdle();
+    if (auth.currentUser) markActivity();
+  });
+
+  // Actividad del usuario (se registra como máximo cada 15 segundos).
+  let lastMark = 0;
+  ["click", "keydown", "scroll", "touchstart", "mousemove"].forEach((eventName) => {
+    window.addEventListener(
+      eventName,
+      () => {
+        const now = Date.now();
+        if (now - lastMark < 15000) return;
+        lastMark = now;
+        if (auth.currentUser) markActivity();
+      },
+      { passive: true }
+    );
+  });
+
+  // Revisión periódica, por si la pestaña quedó abierta sin tocarla.
+  setInterval(logoutIfIdle, 30000);
+}

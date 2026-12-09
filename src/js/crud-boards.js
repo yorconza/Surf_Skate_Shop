@@ -5,7 +5,7 @@ import { listBoards, saveBoard, deleteBoard } from "../services/boardsService.js
 import { setProductFeatured } from "../services/productsService.js";
 import { listBrands } from "../services/brandsService.js";
 import { escapeHtml, showToast, formatPrice } from "./productCard.js";
-import { buildForm, fillForm, readForm, showFormError } from "./adminForm.js";
+import { buildForm, fillForm, readForm, showFormError, uploadFormImage } from "./adminForm.js";
 
 const rowsBody = document.getElementById("admin-rows");
 const emptyState = document.getElementById("admin-empty");
@@ -49,7 +49,7 @@ function buildFields(brands) {
     },
     { name: "price", label: "Precio (USD)", type: "number", required: true, min: 1, step: "0.01" },
     { name: "stock", label: "Stock", type: "number", required: true, min: 0 },
-    { name: "imageUrl", label: "Imagen (URL)", type: "text", required: true, placeholder: "https://..." },
+    { name: "imageUrl", label: "Imagen (sube un archivo o pega una URL)", type: "image", required: true },
     { name: "specs", label: "Especificaciones", type: "text", placeholder: "8.0\" · Maple 7 capas" },
     { name: "description", label: "Descripción", type: "textarea" },
     {
@@ -133,6 +133,7 @@ async function handleSave(event) {
 
   try {
     const values = readForm(fieldsBox);
+    await uploadFormImage(fieldsBox, values);
     await saveBoard(values, editingId);
     formModal.hide();
     await refresh();

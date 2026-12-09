@@ -3,6 +3,7 @@
 // configuración de campos, y lee/escribe sus valores.
 
 import { escapeHtml } from "./productCard.js";
+import { uploadImage } from "../services/uploadService.js";
 
 function sizeRowHTML(label = "", stock = "") {
   return `
@@ -50,6 +51,17 @@ function fieldHTML(field) {
       <div class="col-12 admin-field">
         ${label}
         <textarea class="form-control custom-input" rows="3" ${common} placeholder="${placeholder}"></textarea>
+      </div>
+    `;
+  }
+
+  // Imagen: archivo (se sube a Supabase) o URL pegada a mano.
+  if (field.type === "image") {
+    return `
+      <div class="col-12 admin-field">
+        ${label}
+        <input class="form-control custom-input mb-2" type="file" accept="image/jpeg,image/png,image/webp" data-image-file />
+        <input class="form-control custom-input" type="text" id="${id}" data-field="${field.name}" data-type="text" placeholder="…o pega una URL de imagen" />
       </div>
     `;
   }
@@ -134,6 +146,11 @@ export function showFormError(container, message) {
 export function fillForm(container, values = {}) {
   clearFormError(container);
 
+  // Limpia cualquier archivo elegido en una edición anterior.
+  container.querySelectorAll("[data-image-file]").forEach((input) => {
+    input.value = "";
+  });
+
   container.querySelectorAll("[data-field]").forEach((input) => {
     const name = input.dataset.field;
     const value = values[name];
@@ -181,5 +198,27 @@ export function readForm(container) {
     }));
   }
 
+  return values;
+}
+
+const IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const IMAGE_MAX_BYTES = 5 * 1024 * 1024;
+
+/**
+ * Si el formulario tiene un archivo elegido, lo sube a Supabase y deja la URL
+ * resultante en values[field]. Si no hay archivo, no cambia nada.
+ */
+export async function uploadFormImage(container, values, field = "imageUrl") {
+  const file = container.querySelector("[data-image-file]")?.files?.[0];
+  if (!file) return values;
+
+  if (!IMAGE_TYPES.includes(file.type)) throw new Error("La imagen debe ser JPG, PNG o WebP.");
+  if (file.size > IMAGE_MAX_BYTES) throw new Error("La imagen supera los 5 MB.");
+
+  const extension = (file.name.split(".").pop() || "jpg").toLowerCase();
+  const name = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extension}`;
+  const { url } = await uploadImage(file, `products/${name}`);
+
+  values[field] = url;
   return values;
 }
