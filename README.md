@@ -15,21 +15,19 @@
 **Sitio publicado:** https://surf-skate-shop.web.app
 **Repositorio:** https://github.com/yorconza/Surf_Skate_Shop
 
----
 
 ## 1. Descripción del problema
 
+
 El proyecto consiste en desarrollar una aplicación web de comercio electrónico para una tienda de **Surf & Skate** (tablas, indumentaria, calzado y marcas/categorías). La solución usa **Google Firebase** para autenticación, base de datos no relacional, hosting y notificaciones, y **Supabase Storage** para el almacenamiento de imágenes. Permite gestionar el catálogo y los usuarios, realizar compras con descuento de inventario y generar consultas y reportes exportables a PDF.
 
----
 
 ## 2. Objetivos
 
-1. Implementar una aplicación web para la tienda Surf & Skate utilizando Google Firebase (Authentication, Firestore, Hosting y notificaciones) y Supabase Storage para los archivos.
+1. Implementar una aplicación web para la tienda Surf & Skate utilizando Google Firebase (Authentication, Firestore,Hosting y Notifications) y Supabase Storage para los archivos.
 2. Desarrollar la gestión de usuarios y perfiles, los cuatro mantenimientos base (CRUDs) y el proceso principal de compra con actualización de inventario.
 3. Construir las consultas y reportes en pantalla con exportación a PDF y documentar el sistema con diagramas de secuencia UML en Mermaid y conclusiones técnicas.
 
----
 
 ## 3. Tecnologías utilizadas
 
@@ -45,10 +43,12 @@ El proyecto consiste en desarrollar una aplicación web de comercio electrónico
 ## 4. Módulos del sistema
 
 - **Usuarios y perfiles:** registro (correo/contraseña y Google), inicio de sesión, recuperación de contraseña, edición de perfil con fotografía, cierre de sesión por inactividad (30 min) y validación de sesión según rol (Cliente o Administrador) y estado activo.
+
 - **Mantenimientos base (4 CRUDs):**
   1. Tablas (Surf & Skate).
   2. Ropa y Calzado.
   3. Marcas / Categorías.
+
   4. Gestión de Clientes (activar/desactivar, rol, edición).
 - **Proceso principal:** carrito, registro de la orden con transacción que descuenta el stock por talla, recibo digital, historial de recibos y notificación.
 - **Reseñas:** los clientes califican productos y adjuntan una foto.
@@ -56,7 +56,7 @@ El proyecto consiste en desarrollar una aplicación web de comercio electrónico
 - **Notificaciones:** bienvenida, compra realizada y reseña enviada (cliente); stock bajo y nueva orden (administrador).
 - **Acerca de:** equipo de trabajo, tecnologías aplicadas y producto final.
 
----
+
 
 ## 5. Diagramas de secuencia UML (Mermaid)
 
