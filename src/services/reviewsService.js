@@ -1,7 +1,6 @@
 // src/services/reviewsService.js
 // Reseñas verificadas de productos.
 //
-// El proyecto todavía guarda los datos en localStorage (storageService.js);
 // este servicio sigue el mismo patrón que productsService/orderService para que,
 // al conectar Firebase, solo cambien readReviews/writeReviews y la subida de la
 // imagen. El documento de reseña conserva exactamente la forma pedida:
@@ -23,10 +22,10 @@
 //   - createdAt      -> serverTimestamp()
 //   - verificación   -> firebase/firestore.rules (get() sobre la orden)
 
-import { readCollection, writeCollection } from "./storageService.js";
+import { collection, doc, getDoc, getDocs, setDoc, query, where, serverTimestamp } from "firebase/firestore";
+import { db } from "../config/firebase.js";
+import { uploadImage } from "./uploadService.js";
 import { listOrders } from "./orderService.js";
-
-const REVIEWS_KEY = "surfskate_reviews";
 
 export const MAX_COMMENT_LENGTH = 800;
 export const MIN_COMMENT_LENGTH = 5;
@@ -50,63 +49,10 @@ export const REVIEW_MESSAGES = {
   [REVIEW_BLOCK.ALREADY_REVIEWED]: "Ya has publicado una reseña para este producto.",
 };
 
-const REVIEWS_SEED = [
-  {
-    userId: "user-002",
-    productId: "board-001",
-    rating: 5,
-    comment:
-      "La usé tres semanas en Jacó y se comporta muy bien con oleaje pequeño. Se infla rápido y la bolsa entra completa en el maletero.",
-    imageUrl: null,
-    userName: "Francisco Quirós",
-    orderId: "order-demo-0001",
-  },
-  {
-    userId: "user-003",
-    productId: "board-001",
-    rating: 4,
-    comment:
-      "Muy estable y con buen acabado. Le quito una estrella porque la bomba incluida se siente frágil, pero la tabla vale cada colón.",
-    imageUrl: null,
-    userName: "Yordi Contreras",
-    orderId: "order-demo-0002",
-  },
-  {
-    userId: "user-002",
-    productId: "apparel-005",
-    rating: 5,
-    comment:
-      "Talla fiel y la suela agarra bien en la tabla. Después de dos meses de uso diario siguen enteras.",
-    imageUrl: null,
-    userName: "Francisco Quirós",
-    orderId: "order-demo-0003",
-  },
-];
-
-/** Reseñas de demostración con fechas ya publicadas (solo la primera vez). */
-function seedReviews() {
-  const day = 24 * 60 * 60 * 1000;
-  return REVIEWS_SEED.map((review, index) => ({
-    reviewId: `${review.userId}_${review.productId}`,
-    ...review,
-    createdAt: new Date(Date.now() - (index + 2) * 3 * day).toISOString(),
-  }));
-}
-
-/** @returns {any[]} */
-function readReviews() {
-  return readCollection(REVIEWS_KEY, seedReviews());
-}
-
-/** @param {any[]} list */
-function writeReviews(list) {
-  try {
-    writeCollection(REVIEWS_KEY, list);
-  } catch {
-    throw new Error(
-      "No se pudo guardar la reseña: el almacenamiento del navegador está lleno. Intenta con una imagen más pequeña."
-    );
-  }
+function fromReviewDoc(snap) {
+  const data = snap.data();
+  const created = data.createdAt?.toDate ? data.createdAt.toDate().toISOString() : data.createdAt;
+  return { ...data, reviewId: snap.id, createdAt: created };
 }
 
 /** Identificador determinista: un usuario solo puede tener una reseña por producto. */
@@ -166,10 +112,10 @@ export async function findPurchaseOrder(userId, productId) {
  * @returns {Promise<any[]>}
  */
 export async function listReviews(productId) {
-  return readReviews()
-    .filter((review) => review.productId === productId)
-    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
-    .map((review) => ({ ...review }));
+  const snap = await getDocs(query(collection(db, "reviews"), where("productId", "==", productId)));
+  return snap.docs
+    .map(fromReviewDoc)
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 }
 
 /**
@@ -204,10 +150,8 @@ export async function getProductReviewSummary(productId) {
  */
 export async function getReviewByUser(productId, userId) {
   if (!userId) return null;
-  const review = readReviews().find(
-    (item) => item.productId === productId && item.userId === userId
-  );
-  return review ? { ...review } : null;
+  const snap = await getDoc(doc(db, "reviews", buildReviewId(userId, productId)));
+  return snap.exists() ? fromReviewDoc(snap) : null;
 }
 
 /**
@@ -335,8 +279,8 @@ export async function uploadReviewImage(file, { productId, userId }) {
   const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extension}`;
   const path = buildReviewImagePath(productId, userId, fileName);
 
-  const imageUrl = await compressImage(file);
-  return { imageUrl, path };
+  const { url } = await uploadImage(file, path);
+  return { imageUrl: url, path };
 }
 
 // ----------------------------- Alta -----------------------------
@@ -388,14 +332,10 @@ export async function createReview({ user, productId, rating, comment, imageUrl 
     imageUrl: imageUrl || null,
     userName: displayNameOf(user),
     orderId: permission.orderId,
-    createdAt: new Date().toISOString(),
+    createdAt: serverTimestamp(),
   };
 
-  const list = readReviews();
-  if (list.some((item) => item.reviewId === review.reviewId)) {
-    throw new Error(REVIEW_MESSAGES[REVIEW_BLOCK.ALREADY_REVIEWED]);
-  }
-
-  writeReviews([review, ...list]);
-  return review;
+    // El id determinista + la regla "solo create" impiden reseñas duplicadas.
+  await setDoc(doc(db, "reviews", review.reviewId), review);
+  return { ...review, createdAt: new Date().toISOString() };
 }

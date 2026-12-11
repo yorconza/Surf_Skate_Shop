@@ -2,12 +2,17 @@
 // Perfil del usuario: carga la cuenta de la sesión (o una de demostración
 // mientras authService no esté conectado) y guarda los cambios en usersService.
 
+// src/js/profile.js
 import { getUserById, saveUser } from "../services/usersService.js";
+import { requireAuth, logout } from "../services/authService.js";
+import { uploadImage } from "../services/uploadService.js";
+import { enableNotifications, disableNotifications, notificationsEnabled, welcomeIfPending } from "../services/notificationService.js";
 import { getCurrentUser, setCurrentUser } from "./navbar.js";
 import { showToast } from "./productCard.js";
 import { formatPhoneCR, isValidPhoneCR } from "./formatters.js";
 
-const DEMO_USER_ID = "user-002";
+const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const MAX_BYTES = 5 * 1024 * 1024;
 
 const els = {
   heading: document.getElementById("profile-heading"),
@@ -23,6 +28,7 @@ const els = {
   city: document.getElementById("profile-city"),
   photo: document.getElementById("profile-photo"),
   error: document.getElementById("profile-error"),
+  notify: document.getElementById("btn-notifications"),
 };
 
 els.phone.addEventListener("input", () => {
@@ -34,12 +40,8 @@ els.phone.addEventListener("input", () => {
 let user = null;
 
 function initials(name) {
-  return String(name ?? "")
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
-    .join("") || "SS";
+  return String(name ?? "").split(" ").filter(Boolean).slice(0, 2)
+    .map((part) => part[0].toUpperCase()).join("") || "SS";
 }
 
 function showError(message) {
@@ -52,11 +54,27 @@ function clearError() {
   els.error.textContent = "";
 }
 
+function paintAvatar() {
+  if (user.photoURL) {
+    els.avatar.style.background = `center / cover url("${user.photoURL}")`;
+    els.avatar.textContent = "";
+  } else {
+    els.avatar.style.background = "";
+    els.avatar.textContent = initials(user.name);
+  }
+}
+
+function paintNotifyButton() {
+  if (!els.notify) return;
+  const on = notificationsEnabled(user);
+  els.notify.textContent = on ? "Desactivar notificaciones" : "Activar notificaciones";
+}
+
 function paint() {
   els.heading.textContent = user.name;
   els.role.textContent = user.role === "admin" ? "Administrador" : "Cliente";
   els.email.textContent = user.email;
-  els.avatar.textContent = initials(user.name);
+  paintAvatar();
 
   els.name.value = user.name ?? "";
   els.emailInput.value = user.email ?? "";
@@ -64,29 +82,28 @@ function paint() {
   els.phone.classList.remove("is-invalid");
   els.address.value = user.address ?? "";
   els.city.value = user.city ?? "";
+
+  paintNotifyButton();
 }
 
 async function init() {
-  const session = getCurrentUser();
-  const id = session?.id ?? DEMO_USER_ID;
-  els.note.hidden = Boolean(session);
+  if (!(await requireAuth())) return; // sin sesión → login.html
+  if (els.note) els.note.hidden = true;
 
-  user = (await getUserById(id)) ?? (await getUserById(DEMO_USER_ID));
-
+  user = await getUserById(getCurrentUser().id);
   if (!user) {
     showError("No se pudo cargar el perfil: el usuario no existe.");
     els.heading.textContent = "Sin datos";
     els.form.querySelector("button[type='submit']").disabled = true;
     return;
   }
-
   paint();
+  welcomeIfPending(user.name);
 }
 
 els.form.addEventListener("submit", async (event) => {
   event.preventDefault();
   clearError();
-
   if (!user) return;
 
   const phone = els.phone.value.trim();
@@ -96,39 +113,80 @@ els.form.addEventListener("submit", async (event) => {
     return;
   }
 
+  const file = els.photo.files?.[0];
+  if (file && !ALLOWED_TYPES.includes(file.type)) {
+    showError("La foto debe ser JPG, PNG o WebP.");
+    return;
+  }
+  if (file && file.size > MAX_BYTES) {
+    showError("La foto supera los 5 MB.");
+    return;
+  }
+
+  const submit = els.form.querySelector("button[type='submit']");
+  submit.disabled = true;
+
   try {
+    let photoURL;
+    if (file) {
+      const extension = (file.name.split(".").pop() || "jpg").toLowerCase();
+      const uploaded = await uploadImage(file, `profiles/${user.id}/${Date.now()}.${extension}`);
+      photoURL = uploaded.url;
+    }
+
     const updated = await saveUser(
       {
         ...user,
         name: els.name.value.trim(),
-        email: els.emailInput.value.trim(),
+        email: user.email, // el correo no se edita desde el perfil
         phone,
         address: els.address.value.trim(),
         city: els.city.value.trim(),
+        ...(photoURL ? { photoURL } : {}),
       },
       user.id
     );
 
     user = updated;
     setCurrentUser(updated);
+    els.photo.value = "";
     paint();
     showToast("Perfil actualizado.", "success");
   } catch (error) {
     showError(error.message);
+  } finally {
+    submit.disabled = false;
   }
 });
 
+// Vista previa local de la foto elegida
 els.photo.addEventListener("change", () => {
   const file = els.photo.files?.[0];
   if (!file) return;
-
-  // Vista previa local; la subida real corresponde a Firebase Storage.
   const reader = new FileReader();
   reader.onload = () => {
     els.avatar.style.background = `center / cover url(${reader.result})`;
     els.avatar.textContent = "";
   };
   reader.readAsDataURL(file);
+});
+
+els.notify?.addEventListener("click", async () => {
+  if (!user) return;
+  els.notify.disabled = true;
+  const turnOff = notificationsEnabled(user);
+  const result = turnOff
+    ? await disableNotifications(user.id)
+    : await enableNotifications(user.id);
+  if (result.ok) user = await getUserById(user.id);
+  showToast(result.message, result.ok ? "success" : "danger");
+  paintNotifyButton();
+  els.notify.disabled = false;
+});
+
+document.getElementById("btn-logout")?.addEventListener("click", async () => {
+  await logout();
+  window.location.href = "./login.html";
 });
 
 init();

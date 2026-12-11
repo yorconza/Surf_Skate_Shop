@@ -57,8 +57,17 @@
               </div>
 
               <!-- Dirección -->
-              <div class="mb-4">
+              <div class="mb-3">
                 <input type="text" id="reg-address" class="form-control custom-input" placeholder="Delivery Address" required />
+              </div>
+
+              <div class="mb-3">
+                <input type="tel" id="reg-phone" class="form-control custom-input" placeholder="Phone (8888-8888)"
+                  autocomplete="tel" />
+              </div>
+              
+              <div class="mb-4">
+                <input type="text" id="reg-city" class="form-control custom-input" placeholder="Ciudad, Código Postal, País" />
               </div>
 
               <!-- Botón Registrarse -->
@@ -123,6 +132,7 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
+  <script type="module" src="../src/js/register.js"></script>
+  
 </body>
 </html>

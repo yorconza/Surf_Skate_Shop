@@ -27,43 +27,65 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
     function orderOf(review) {
       return get(/databases/$(database)/documents/orders/$(review.orderId)).data;
     }
 
-    // Si los usuarios viven en la colección `users` con el UID como id, se puede
-    // exigir además que userName no sea inventado:
-    //   && request.resource.data.userName ==
-    //        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.name
-    function profileNameMatches() {
-      return true;
+    // ---------------- Usuarios ----------------
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+
+      // Auto-registro: solo como cliente activo. Admin: cualquiera.
+      allow create: if (isSignedIn()
+          && request.auth.uid == uid
+          && request.resource.data.role == 'cliente'
+          && request.resource.data.active == true)
+        || isAdmin();
+
+      // El dueño NO puede cambiar su rol, estado ni correo.
+      allow update: if isAdmin() || (isSignedIn()
+          && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['name', 'phone', 'address', 'city', 'photoURL', 'fcmToken']));
+
+      allow delete: if isAdmin();
     }
 
-    match /reviews/{reviewId} {
-      // Las reseñas son públicas: cualquiera puede leerlas, incluso sin sesión.
+    // ---------------- Catálogo ----------------
+    match /brands/{brandId} {
       allow read: if true;
+      allow write: if isAdmin();
+    }
 
-      // Nadie puede editar ni borrar desde el cliente: se hace desde la consola
-      // de Firebase (moderación) o con una Cloud Function de administración.
+    match /products/{productId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      // Un cliente solo puede DESCONTAR stock (lo hace el checkout).
+      allow update: if isAdmin() || (isSignedIn()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock', 'sizes'])
+          && request.resource.data.stock >= 0
+          && request.resource.data.stock <= resource.data.stock);
+    }
+
+    // ---------------- Reseñas ----------------
+    match /reviews/{reviewId} {
+      allow read: if true;
       allow update, delete: if false;
 
       allow create: if isSignedIn()
-        // 1. identidad: el UID del documento y del campo son los del usuario
         && request.resource.data.userId == request.auth.uid
         && reviewId == request.auth.uid + '_' + request.resource.data.productId
-
-        // 2. la orden existe y pertenece al usuario
         && exists(/databases/$(database)/documents/orders/$(request.resource.data.orderId))
         && orderOf(request.resource.data).userId == request.auth.uid
-
-        // 3. la orden está completada y su pago fue simulado
         && orderOf(request.resource.data).status == 'completed'
         && orderOf(request.resource.data).paymentStatus == 'simulated'
-
-        // 4. el producto reseñado está dentro de la orden
         && request.resource.data.productId in orderOf(request.resource.data).productIds
-
-        // 5. forma del documento
         && request.resource.data.rating is int
         && request.resource.data.rating >= 1
         && request.resource.data.rating <= 5
@@ -73,31 +95,26 @@ service cloud.firestore {
         && request.resource.data.userName is string
         && request.resource.data.userName.size() >= 1
         && request.resource.data.userName.size() <= 80
-        && profileNameMatches()
         && request.resource.data.createdAt == request.time
         && (
           request.resource.data.imageUrl == null
           || (
             request.resource.data.imageUrl is string
-            && request.resource.data.imageUrl.matches(
-                 'https://firebasestorage\\.googleapis\\.com/.*'
-               )
+            && (
+              request.resource.data.imageUrl.matches('https://firebasestorage\\.googleapis\\.com/.*')
+              || request.resource.data.imageUrl.matches('https://[a-z0-9]+\\.supabase\\.co/storage/v1/object/public/.*')
+            )
           )
         )
-        // Sin campos extra fuera del esquema acordado.
         && request.resource.data.keys().hasOnly([
              'userId', 'productId', 'rating', 'comment', 'imageUrl',
              'createdAt', 'userName', 'orderId', 'reviewId'
            ]);
     }
 
-    // ------------------------------------------------------------------
-    // Órdenes: el usuario puede crear y leer las suyas.
-    // El estado y el monto los fija el checkout simulado; aquí se impide
-    // que alguien marque una orden como completada sin pasar por el flujo.
-    // ------------------------------------------------------------------
+    // ---------------- Órdenes ----------------
     match /orders/{orderId} {
-      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow read: if isSignedIn() && (resource.data.userId == request.auth.uid || isAdmin());
 
       allow create: if isSignedIn()
         && request.resource.data.userId == request.auth.uid

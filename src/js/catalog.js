@@ -115,7 +115,8 @@ if (grid) {
     if (state.max) next.set("max", state.max);
 
     const query = next.toString();
-    window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
+    const path = window.location.pathname.replace(/\/{2,}/g, "/");
+  window.history.replaceState(null, "", query ? `?${query}` : path);
   };
 
   const render = async () => {
@@ -123,12 +124,22 @@ if (grid) {
     writeUrl(state);
     if (titleLabel) titleLabel.textContent = buildTitle(state);
 
-    const products = await getAllProducts({
-      sport: state.sport,
-      category: state.category,
-      q: state.q,
-      maxPrice: state.max || null,
-    });
+    let products;
+    try {
+      products = await getAllProducts({
+        sport: state.sport,
+        category: state.category,
+        q: state.q,
+        maxPrice: state.max || null,
+      });
+    } catch (error) {
+      console.error("No se pudo cargar el catálogo:", error);
+      grid.innerHTML = "";
+      grid.hidden = true;
+      emptyState.hidden = false;
+      countLabel.textContent = "No se pudo cargar el catálogo";
+      return;
+    }
 
     if (products.length) {
       grid.hidden = false;

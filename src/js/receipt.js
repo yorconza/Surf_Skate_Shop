@@ -1,13 +1,16 @@
 // src/js/receipt.js
-// Recibo de la compra: lee ?order= de la URL (o la última orden guardada) y
-// pinta el detalle. Las órdenes viven en orderService, que luego apuntará a Firestore.
+// Recibo de la compra seleccionada (?order=ID, o la más reciente) y historial
+// de todos los recibos. Un cliente ve solo los suyos; el admin ve todos.
 
-import { listOrders, getOrderById } from "../services/orderService.js";
+import { listOrders } from "../services/orderService.js";
+import { requireAuth } from "../services/authService.js";
 import { escapeHtml, formatPrice } from "./productCard.js";
 
 const loading = document.getElementById("receipt-loading");
 const view = document.getElementById("receipt-view");
 const empty = document.getElementById("receipt-empty");
+const history = document.getElementById("receipt-history");
+const historyBody = document.getElementById("receipt-history-body");
 
 const els = {
   id: document.getElementById("receipt-id"),
@@ -26,9 +29,19 @@ function formatDate(iso) {
   return date.toLocaleString("es-CR", { dateStyle: "long", timeStyle: "short" });
 }
 
+function formatShortDate(iso) {
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString("es-CR");
+}
+
+function unitsOf(order) {
+  return (order.lines ?? []).reduce((total, line) => total + line.quantity, 0);
+}
+
 function showEmpty() {
   loading.hidden = true;
   view.hidden = true;
+  history.hidden = true;
   empty.hidden = false;
 }
 
@@ -72,13 +85,56 @@ function paint(order) {
   view.hidden = false;
 }
 
+/**
+ * Historial: del pedido más reciente al más antiguo.
+ * @param {any[]} orders  orden cronológico ascendente
+ * @param {string} selectedId
+ */
+function paintHistory(orders, selectedId) {
+  historyBody.innerHTML = [...orders]
+    .reverse()
+    .map((order) => {
+      const selected = order.id === selectedId;
+      return `
+      <tr>
+        <td class="admin-name">${escapeHtml(order.id)}</td>
+        <td class="admin-muted">${formatShortDate(order.createdAt)}</td>
+        <td>${escapeHtml(order.customer?.name ?? "—")}</td>
+        <td>${unitsOf(order)}</td>
+        <td>${formatPrice(order.total)}</td>
+        <td>
+          <span class="pill ${order.status === "cancelada" ? "pill--off" : "pill--ok"}">${escapeHtml(order.status)}</span>
+        </td>
+        <td>
+          ${
+            selected
+              ? '<span class="pill">Viendo</span>'
+              : `<a class="btn-icon text-decoration-none" href="./receipt.html?order=${encodeURIComponent(order.id)}">Ver recibo</a>`
+          }
+        </td>
+      </tr>`;
+    })
+    .join("");
+
+  history.hidden = false;
+}
+
 async function init() {
-  const id = new URLSearchParams(window.location.search).get("order");
+  if (!(await requireAuth())) return; // sin sesión → login
 
-  const order = id ? await getOrderById(id) : (await listOrders()).at(-1);
-  if (!order) return showEmpty();
+  try {
+    const orders = await listOrders(); // ascendente por fecha
+    if (!orders.length) return showEmpty();
 
-  paint(order);
+    const id = new URLSearchParams(window.location.search).get("order");
+    const selected = orders.find((order) => order.id === id) ?? orders.at(-1);
+
+    paint(selected);
+    paintHistory(orders, selected.id);
+  } catch (error) {
+    console.error("No se pudieron cargar los recibos:", error);
+    showEmpty();
+  }
 }
 
 document.getElementById("btn-print").addEventListener("click", () => window.print());

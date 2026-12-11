@@ -6,6 +6,7 @@
 import { escapeHtml, showToast } from "./productCard.js";
 import { getCurrentUser } from "./navbar.js";
 import { getUserById } from "../services/usersService.js";
+import { notify } from "../services/notificationService.js";
 import {
   ALLOWED_IMAGE_TYPES,
   MAX_COMMENT_LENGTH,
@@ -294,6 +295,10 @@ async function onSubmit(event) {
     showNotice("¡Gracias! Tu reseña se publicó correctamente.");
     await refresh();
     showToast("Reseña publicada.", "success");
+    notify("¡Gracias por tu reseña!", "Tu reseña fue publicada correctamente.", {
+      url: `/pages/product.html?id=${encodeURIComponent(productId)}`,
+      tag: `review-${productId}`,
+    });
   } catch (error) {
     showError(error.message);
     showToast(error.message, "danger");

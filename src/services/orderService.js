@@ -13,54 +13,58 @@
 //   items: [{ productId, quantity, price }], productIds: string[],
 //   subtotal, shipping, total, paymentMethod, paymentStatus, status, createdAt
 
-import { readCollection, writeCollection } from "./storageService.js";
-
-const ORDERS_KEY = "surfskate_orders";
+// src/services/orderService.js
+// Órdenes sobre Firestore. createOrder descuenta stock y crea la orden en una transacción.
+import {
+  collection, doc, getDoc, getDocs, query, where, runTransaction, serverTimestamp,
+} from "firebase/firestore";
+import { auth, db } from "../config/firebase.js";
+import { getCurrentUser } from "../js/navbar.js";
 
 export const ORDER_STATUS = ["pendiente", "confirmada", "entregada", "cancelada", "completed"];
-
-/** Estados que acreditan una compra pagada (usados por reviewsService). */
 export const PAID_ORDER_STATUSES = ["completed", "entregada"];
 
-/** @returns {Promise<Array>} */
+function fromDoc(snap) {
+  const data = snap.data();
+  const created = data.createdAt?.toDate ? data.createdAt.toDate().toISOString() : data.createdAt;
+  return { ...data, id: snap.id, createdAt: created };
+}
+
+/** Admin: todas las órdenes. Cliente: solo las suyas. Orden cronológico ascendente. */
 export async function listOrders() {
-  return readCollection(ORDERS_KEY, []);
+  const user = getCurrentUser();
+  if (!user) return [];
+
+  const source =
+    user.role === "admin"
+      ? collection(db, "orders")
+      : query(collection(db, "orders"), where("userId", "==", user.id));
+
+  const snap = await getDocs(source);
+  return snap.docs.map(fromDoc).sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
 }
 
-/** @param {string} id */
 export async function getOrderById(id) {
-  const orders = await listOrders();
-  return orders.find((order) => order.id === id) ?? null;
+  try {
+    const snap = await getDoc(doc(db, "orders", id));
+    return snap.exists() ? fromDoc(snap) : null;
+  } catch {
+    return null; // sin permiso o inexistente
+  }
 }
 
-/**
- * Guarda una orden nueva. Por defecto queda "pendiente"; el checkout simulado
- * la crea directamente como "completed" con paymentStatus "simulated".
- *
- * Se guardan `lines` (lo que usan recibo y reportes) y `items` + `productIds`
- * (forma que espera Firestore y las reglas de seguridad para las reseñas).
- *
- * @param {{
- *   userId?: string|null,
- *   customer?: any,
- *   lines: any[],
- *   subtotal: number,
- *   shipping: number,
- *   total: number,
- *   paymentMethod?: string,
- *   status?: string,
- *   paymentStatus?: string
- * }} data
- */
 export async function createOrder(data) {
   if (!Array.isArray(data.lines) || data.lines.length === 0) {
     throw new Error("La orden debe tener al menos un producto.");
   }
+  const user = auth.currentUser;
+  if (!user) throw new Error("Debes iniciar sesión para comprar.");
 
-  const orders = await listOrders();
-  const order = {
-    id: `order-${String(orders.length + 1).padStart(4, "0")}`,
-    userId: data.userId ?? null,
+  const orderRef = doc(collection(db, "orders"));
+  const productIds = Array.from(new Set(data.lines.map((line) => line.productId)));
+
+  const orderDoc = {
+    userId: user.uid,
     customer: { ...(data.customer ?? {}) },
     lines: data.lines.map((line) => ({ ...line })),
     items: data.lines.map((line) => ({
@@ -68,16 +72,52 @@ export async function createOrder(data) {
       quantity: line.quantity,
       price: Number(line.unitPrice) || 0,
     })),
-    productIds: Array.from(new Set(data.lines.map((line) => line.productId))),
+    productIds,
     subtotal: Number(data.subtotal) || 0,
     shipping: Number(data.shipping) || 0,
     total: Number(data.total) || 0,
     paymentMethod: data.paymentMethod ?? "Tarjeta (simulada)",
     paymentStatus: data.paymentStatus ?? "pending",
     status: data.status ?? ORDER_STATUS[0],
-    createdAt: new Date().toISOString(),
+    createdAt: serverTimestamp(),
   };
 
-  writeCollection(ORDERS_KEY, [...orders, order]);
-  return order;
+  await runTransaction(db, async (tx) => {
+    // 1) Todas las lecturas primero
+    const refs = productIds.map((id) => doc(db, "products", id));
+    const snaps = await Promise.all(refs.map((ref) => tx.get(ref)));
+
+    const current = new Map();
+    snaps.forEach((snap, index) => {
+      if (!snap.exists()) throw new Error("Un producto de tu carrito ya no existe.");
+      current.set(productIds[index], { ref: refs[index], data: snap.data() });
+    });
+
+    // 2) Validar y calcular el nuevo stock
+    for (const line of data.lines) {
+      const { data: product } = current.get(line.productId);
+      const quantity = Number(line.quantity);
+
+      if (Array.isArray(product.sizes) && product.sizes.length) {
+        const size = product.sizes.find((item) => item.label === line.size);
+        if (!size || size.stock < quantity) {
+          throw new Error(`Stock insuficiente de "${product.name}" en talla ${line.size}.`);
+        }
+        size.stock -= quantity;
+      } else if (product.stock < quantity) {
+        throw new Error(`Stock insuficiente de "${product.name}".`);
+      }
+      product.stock -= quantity;
+    }
+
+    // 3) Escrituras
+    current.forEach(({ ref, data: product }) => {
+      tx.update(ref, product.sizes?.length
+        ? { stock: product.stock, sizes: product.sizes }
+        : { stock: product.stock });
+    });
+    tx.set(orderRef, orderDoc);
+  });
+
+  return { ...orderDoc, id: orderRef.id, createdAt: new Date().toISOString() };
 }

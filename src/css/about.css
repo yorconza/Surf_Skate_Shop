@@ -14,7 +14,7 @@
     position: relative;
     height: 60vh;
     min-height: 500px;
-    background-image: url('https://images.unsplash.com/photo-1547447134-cd3f5c716030?q=80&w=2000&auto=format&fit=crop');
+    background-image: url('https://gggkmgsfmyshgkraklwe.supabase.co/storage/v1/object/public/surfskate/site/ba41b73c9efe.jpg');
     background-size: cover;
     background-position: center 30%;
     background-attachment: fixed; /* Efecto Parallax sutil */
@@ -86,7 +86,7 @@
     /* ---------- CTA FINAL ---------- */
     .cta-banner {
     background-color: #000;
-    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1520045892732-304bc3ac5d8e?q=80&w=2000&auto=format&fit=crop');
+    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://gggkmgsfmyshgkraklwe.supabase.co/storage/v1/object/public/surfskate/site/dacf7598bb85.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
